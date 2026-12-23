@@ -1,48 +1,57 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { MaskLine, Reveal } from "./Reveal";
+import { Reveal } from "./Reveal";
 
 interface SectionHeadingProps {
-    index: string;
     label: string;
-    title: ReactNode[];
+    title: ReactNode;
     intro?: ReactNode;
     aside?: ReactNode;
+    tone?: "light" | "dark";
 }
 
-/**
- * Editorial section header:
- *   (01) ABOUT ───────────────────────
- *   Big serif title, line by line
- */
-export default function SectionHeading({ index, label, title, intro, aside }: SectionHeadingProps) {
+export default function SectionHeading({
+    label,
+    title,
+    intro,
+    aside,
+    tone = "light",
+}: SectionHeadingProps) {
+    const isDark = tone === "dark";
+
     return (
         <header className="mb-10 md:mb-12">
-            <Reveal y={12}>
-                <div className="flex items-center gap-4 font-mono text-xs uppercase tracking-[0.2em] text-muted">
-                    <span className="text-accent">({index})</span>
-                    <span>{label}</span>
-                    <span className="h-px flex-1 bg-line" />
+            <Reveal y={14}>
+                <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+                    <div className="max-w-2xl">
+                        <p
+                            className={`font-mono text-xs font-medium tracking-[0.04em] ${
+                                isDark ? "text-dark-accent" : "text-accent"
+                            }`}
+                        >
+                            {label}
+                        </p>
+                        <h2
+                            className={`mt-2.5 text-[2rem] font-medium leading-[1.08] tracking-[-0.03em] sm:text-[2.5rem] md:text-[2.75rem] ${
+                                isDark ? "text-dark-fg" : "text-foreground"
+                            }`}
+                        >
+                            {title}
+                        </h2>
+                        {intro && (
+                            <p
+                                className={`mt-3.5 text-base leading-[1.6] ${
+                                    isDark ? "text-dark-muted" : "text-muted"
+                                }`}
+                            >
+                                {intro}
+                            </p>
+                        )}
+                    </div>
+                    {aside && <div className="shrink-0">{aside}</div>}
                 </div>
             </Reveal>
-
-            <div className="mt-5 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-                <h2 className="font-serif text-[2.6rem] leading-[1.02] tracking-[-0.01em] text-foreground sm:text-5xl md:text-6xl">
-                    {title.map((line, i) => (
-                        <MaskLine key={i} delay={i * 0.08}>
-                            {line}
-                        </MaskLine>
-                    ))}
-                </h2>
-                {aside && <Reveal delay={0.2} className="shrink-0">{aside}</Reveal>}
-            </div>
-
-            {intro && (
-                <Reveal delay={0.15}>
-                    <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted md:text-[17px]">{intro}</p>
-                </Reveal>
-            )}
         </header>
     );
 }

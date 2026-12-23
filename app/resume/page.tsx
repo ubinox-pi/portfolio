@@ -73,12 +73,12 @@ export default function ResumePage() {
     };
 
     return (
-        <main className="min-h-screen bg-[#0a0a0a] py-6 px-3 sm:px-4 md:py-8 md:px-8 print:bg-white print:p-0">
+        <main className="min-h-screen bg-background py-6 px-4 sm:px-5 md:py-10 md:px-8 print:bg-white print:p-0">
             {/* Non-overlapping Top Bar (Back Link + Actions) */}
-            <div className="max-w-4xl mx-auto mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between print:hidden">
+            <div className="max-w-4xl mx-auto mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between print:hidden">
                 <Link
                     href="/"
-                    className="w-fit text-accent hover:text-accent-hover transition-colors text-sm font-mono"
+                    className="link-draw w-fit text-foreground hover:text-accent transition-colors text-sm font-mono font-medium"
                 >
                     ← Back to Portfolio
                 </Link>
@@ -89,7 +89,7 @@ export default function ResumePage() {
                             ref={printTriggerRef}
                             type="button"
                             onClick={handleDownload}
-                            className="flex items-center gap-2 px-4 py-2 bg-accent text-black font-bold rounded-full shadow-lg hover:bg-accent-hover transition-all duration-300 text-xs sm:text-sm"
+                            className="btn-step flex items-center gap-2 px-4 py-2 bg-foreground text-background font-medium rounded-[8px] hover:bg-accent text-xs sm:text-sm"
                         >
                             <Printer size={15} />
                             Print
@@ -99,7 +99,7 @@ export default function ResumePage() {
                         href="https://www.dropbox.com/scl/fi/zkvt1977qmyh6wc550vhc/resume.pdf?rlkey=x2r2dgknzez5df1e7tjs3elou&st=flzya03d&dl=1"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 px-4 py-2 bg-green-700 text-white font-bold rounded-full shadow-lg hover:bg-green-600 transition-all duration-300 text-xs sm:text-sm"
+                        className="btn-step flex items-center gap-2 h-10 px-4 bg-foreground text-background font-medium rounded-[8px] hover:bg-accent text-sm"
                     >
                         <Download size={15} />
                         Download PDF
@@ -107,7 +107,7 @@ export default function ResumePage() {
                     <a
                         href="/latex/resume.tex"
                         download="resume.tex"
-                        className="flex items-center gap-2 px-4 py-2 bg-zinc-800 text-white font-bold rounded-full shadow-lg hover:bg-zinc-700 transition-all duration-300 text-xs sm:text-sm border border-zinc-600"
+                        className="btn-step flex items-center gap-2 h-10 px-4 bg-surface-card text-foreground font-medium rounded-[8px] border border-line-strong hover:border-foreground text-sm"
                     >
                         <Code size={15} />
                         LaTeX Code
@@ -118,11 +118,11 @@ export default function ResumePage() {
             {/* Resume Container */}
             <div
                 ref={resumeRef}
-                className="max-w-4xl mx-auto bg-white text-gray-900 shadow-2xl rounded-lg overflow-hidden print:rounded-none print:shadow-none print:max-w-none"
+                className="max-w-4xl mx-auto bg-white text-gray-900 border border-line rounded-[12px] overflow-hidden print:border-0 print:rounded-none print:shadow-none print:max-w-none"
                 id="resume-content"
             >
                 {/* Header */}
-                <header className="bg-gradient-to-r from-gray-900 to-gray-800 text-white px-5 md:px-8 py-6 md:py-9 print:py-8">
+                <header className="bg-[#141311] text-[#f4f1ea] px-5 md:px-8 py-6 md:py-9 print:py-8">
                     <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight mb-1 md:mb-2">
                         RAMJEE PRASAD
                     </h1>

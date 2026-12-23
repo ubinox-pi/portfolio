@@ -1,7 +1,5 @@
-"use client";
-
-import { ArrowRight, ArrowUpRight, Calendar, Clock } from "lucide-react";
 import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import SectionHeading from "./ui/SectionHeading";
 import { Reveal } from "./ui/Reveal";
 
@@ -12,7 +10,6 @@ interface BlogPost {
     date: string;
     readTime: string;
     category: string;
-    tags: string[];
 }
 
 const blogPosts: BlogPost[] = [
@@ -21,126 +18,110 @@ const blogPosts: BlogPost[] = [
         title: "Mastering Mono & Flux in Reactive Java",
         description:
             "Guide to reactive programming with Project Reactor: Publisher-Subscriber patterns, backpressure mechanisms, and practical Mono and Flux pipelines.",
-        date: "February 16, 2026",
+        date: "Feb 16, 2026",
         readTime: "18 min read",
         category: "Reactive Systems",
-        tags: ["Reactive Java", "Spring WebFlux", "Project Reactor"],
     },
     {
         slug: "git-github-guide",
         title: "Git & GitHub Mastery",
         description:
             "Guide to version control covering Git commands, branching workflows, merge vs rebase, atomic commits, and pull request reviews.",
-        date: "December 15, 2025",
+        date: "Dec 15, 2025",
         readTime: "20 min read",
-        category: "DevOps & Workflows",
-        tags: ["Git", "GitHub", "DevOps"],
+        category: "DevOps",
     },
     {
         slug: "maven-gradle-guide",
         title: "Java Build Mastery: Maven & Gradle",
         description:
             "Reference on Java build tools covering dependency management, plugin lifecycles, commands, and multi-module project configuration.",
-        date: "December 10, 2025",
+        date: "Dec 10, 2025",
         readTime: "25 min read",
-        category: "Build Tooling",
-        tags: ["Maven", "Gradle", "Java"],
+        category: "Build Tools",
     },
     {
         slug: "docker-commands",
         title: "Docker Commands Cheat Sheet",
         description:
             "Reference for Docker containers, images, volumes, networks, and Docker Compose commands used in local backend development.",
-        date: "December 5, 2025",
+        date: "Dec 5, 2025",
         readTime: "10 min read",
         category: "Containers",
-        tags: ["Docker", "DevOps", "Microservices"],
     },
     {
         slug: "intellij-shortcuts",
         title: "5 IntelliJ Shortcuts Every Java Dev Should Know",
         description:
-            "Productivity amplification for Java developers. Structural search & replace, bytecode analysis, inline refactoring, and debugging breakpoints in IntelliJ IDEA.",
-        date: "November 28, 2025",
+            "Keyboard shortcuts for navigation, refactoring, debugging, and code generation in IntelliJ IDEA.",
+        date: "Nov 28, 2025",
         readTime: "5 min read",
-        category: "Tooling Rigor",
-        tags: ["IntelliJ", "Productivity"],
+        category: "Tooling",
     },
     {
         slug: "spring-boot-rest-api",
         title: "Building REST APIs with Spring Boot",
         description:
             "Walkthrough of Spring Boot REST API fundamentals: controller design, service layers, validation annotations, exception handling, and DTO mapping.",
-        date: "November 12, 2025",
+        date: "Nov 12, 2025",
         readTime: "12 min read",
-        category: "API Architecture",
-        tags: ["Spring Boot", "REST API", "Java"],
+        category: "REST APIs",
     },
 ];
 
 export default function Blog() {
     return (
-        <section id="blog" className="relative px-4 py-16 md:px-6 md:py-24">
+        <section id="blog" className="bg-surface px-5 py-16 md:px-8 md:py-20">
             <div className="mx-auto max-w-6xl">
                 <SectionHeading
-                    index="06"
-                    label="Writing"
-                    title={[
-                        "I write about",
-                        <span key="l2" className="serif-italic text-muted">what I learn.</span>,
-                    ]}
-                    intro="Practical deep dives into reactive paradigms, container architectures, build tool internals and resilient Java backend design."
+                    label="05 · Writing"
+                    title="Technical guides and notes"
+                    intro="Seven published articles on reactive Java, Git, Maven/Gradle, Docker, IntelliJ IDEA, and Spring Boot."
                     aside={
                         <Link
                             href="/blog"
-                            className="link-underline inline-flex items-center gap-1.5 font-mono text-xs text-accent"
+                            className="link-draw inline-flex items-center gap-1.5 font-mono text-xs font-medium text-accent"
                         >
-                            All articles <ArrowUpRight size={13} />
+                            <span>Browse all 7 articles</span>
+                            <ArrowUpRight size={14} aria-hidden="true" />
                         </Link>
                     }
                 />
 
-                {/* Article list */}
-                <div className="border-t border-line-strong">
+                {/* Balanced 2-col editorial card grid */}
+                <div className="grid gap-4 md:grid-cols-2">
                     {blogPosts.map((post, i) => (
-                        <Reveal key={post.slug} delay={i * 0.06} y={16}>
-                            <Link
-                                href={`/blog/${post.slug}`}
-                                className="group grid gap-3 border-b border-line py-5 transition-colors duration-500 hover:bg-surface/40 md:grid-cols-12 md:items-baseline md:gap-6 md:py-6"
-                            >
-                                {/* Meta */}
-                                <div className="flex flex-wrap items-center gap-3 md:col-span-3">
-                                    <span className="rounded-full border border-line px-2.5 py-0.5 font-mono text-xs text-muted">
+                        <Reveal key={post.slug} delay={(i % 2) * 0.05} y={16} className="h-full">
+                        <Link
+                            href={`/blog/${post.slug}`}
+                            className="card-lift group flex h-full flex-col justify-between rounded-[12px] border border-line bg-surface-card p-6 hover:border-line-strong"
+                        >
+                            <div>
+                                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-muted">
+                                    <span className="rounded-full bg-surface px-2.5 py-0.5 text-foreground">
                                         {post.category}
                                     </span>
-                                    <span className="flex items-center gap-1 font-mono text-xs text-muted">
-                                        <Clock size={12} />
-                                        {post.readTime}
+                                    <span>
+                                        {post.date} · {post.readTime}
                                     </span>
                                 </div>
+                                <h3 className="mt-4 text-xl font-medium tracking-[-0.015em] text-foreground transition-colors group-hover:text-accent">
+                                    {post.title}
+                                </h3>
+                                <p className="mt-2 text-[15px] leading-[1.6] text-body">
+                                    {post.description}
+                                </p>
+                            </div>
 
-                                {/* Title + Desc */}
-                                <div className="md:col-span-7">
-                                    <h3 className="text-lg font-medium text-foreground transition-colors duration-300 group-hover:text-accent">
-                                        {post.title}
-                                    </h3>
-                                    <p className="mt-1.5 text-[15px] leading-relaxed text-muted">
-                                        {post.description}
-                                    </p>
-                                </div>
-
-                                {/* Date + Arrow */}
-                                <div className="flex items-center justify-between md:col-span-2 md:flex-col md:items-end md:gap-2">
-                                    <span className="flex items-center gap-1.5 font-mono text-xs text-muted">
-                                        <Calendar size={12} />
-                                        {post.date.split(",")[0]}
-                                    </span>
-                                    <ArrowRight
-                                        size={15}
-                                        className="text-muted transition-all duration-300 group-hover:translate-x-1 group-hover:text-accent"
-                                    />
-                                </div>
-                            </Link>
+                            <div className="mt-5 flex items-center gap-1.5 font-mono text-xs font-medium text-foreground group-hover:text-accent">
+                                <span>Read article</span>
+                                <ArrowRight
+                                    size={14}
+                                    aria-hidden="true"
+                                    className="transition-transform duration-150 group-hover:translate-x-0.5"
+                                />
+                            </div>
+                        </Link>
                         </Reveal>
                     ))}
                 </div>

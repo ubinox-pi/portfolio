@@ -5,14 +5,15 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ExternalLink } from "lucide-react";
 import SectionHeading from "./ui/SectionHeading";
-import { Reveal, EASE } from "./ui/Reveal";
+import { Reveal } from "./ui/Reveal";
 
 interface Certificate {
     id: string;
     title: string;
     issuer: string;
-    instructor?: string;
+    detail: string;
     date: string;
+    kind: "course" | "exam";
     badge: string;
     image: string;
     skills: string[];
@@ -23,53 +24,61 @@ const certificates: Certificate[] = [
         id: "webflux",
         title: "Spring WebFlux Masterclass: High-Performance Reactive APIs",
         issuer: "Udemy",
-        instructor: "Vinoth Selvaraj",
+        detail: "Course completion · Instructor: Vinoth Selvaraj",
         date: "May 2026",
-        badge: "Udemy Course",
+        kind: "course",
+        badge: "Course certificate",
         image: "/Spring_WebFlux_Masterclass_High-Performance_Reactive_APIs_Ramjee.jpg",
-        skills: ["Spring WebFlux", "Reactive Programming", "Project Reactor", "Netty", "SSE & Streaming"],
+        skills: ["Spring WebFlux", "Reactive Programming", "Project Reactor", "Netty", "SSE"],
     },
     {
         id: "reactive-java",
         title: "Mastering Java Reactive Programming [From Scratch]",
         issuer: "Udemy",
-        instructor: "Vinoth Selvaraj",
+        detail: "Course completion · Instructor: Vinoth Selvaraj",
         date: "Jan 2026",
-        badge: "Udemy Course",
+        kind: "course",
+        badge: "Course certificate",
         image: "/Mastering_Java_Reactive_Programming_Ramjee.jpg",
-        skills: ["Project Reactor", "Mono & Flux", "Backpressure", "Schedulers", "Functional Streams"],
+        skills: ["Project Reactor", "Mono & Flux", "Backpressure", "Schedulers"],
     },
     {
         id: "prog-java",
         title: "Programming In Java",
         issuer: "NPTEL",
-        instructor: "Elite Certification (Ministry of Education, Govt. of India)",
+        detail: "Elite exam certificate · Ministry of Education, Govt. of India",
         date: "2025",
+        kind: "exam",
         badge: "NPTEL Elite",
         image: "/Programming_In_Java_Ramjee.jpg",
-        skills: ["Core Java", "Multithreading", "OOP", "Collections Framework", "Exception Handling"],
+        skills: ["Core Java", "Multithreading", "OOP", "Collections"],
     },
     {
         id: "dbms",
         title: "Database Management System",
         issuer: "NPTEL",
-        instructor: "Elite Certification (Ministry of Education, Govt. of India)",
+        detail: "Elite exam certificate · Ministry of Education, Govt. of India",
         date: "2025",
+        kind: "exam",
         badge: "NPTEL Elite",
         image: "/Data_Base_Management_System_Ramjee.jpg",
-        skills: ["Relational Model", "SQL", "Indexing", "Normalization", "Transactions & ACID"],
+        skills: ["Relational Model", "SQL", "Indexing", "ACID"],
     },
     {
         id: "cn",
         title: "Computer Networks and Internet Protocol",
         issuer: "NPTEL",
-        instructor: "Elite Certification (Ministry of Education, Govt. of India)",
+        detail: "Elite exam certificate · Ministry of Education, Govt. of India",
         date: "2025",
+        kind: "exam",
         badge: "NPTEL Elite",
         image: "/Computer_Networks_and_Internet_Protocol_Ramjee.jpg",
-        skills: ["TCP/IP", "OSI Model", "Routing Protocols", "Socket Programming", "Network Security"],
+        skills: ["TCP/IP", "OSI Model", "Routing", "Sockets"],
     },
 ];
+
+const courseCerts = certificates.filter((c) => c.kind === "course");
+const examCerts = certificates.filter((c) => c.kind === "exam");
 
 export default function Certifications() {
     const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
@@ -82,9 +91,7 @@ export default function Certifications() {
         if (!selectedCert) {
             if (wasOpenRef.current) {
                 wasOpenRef.current = false;
-                requestAnimationFrame(() => {
-                    triggerRef.current?.focus();
-                });
+                requestAnimationFrame(() => triggerRef.current?.focus());
             }
             return;
         }
@@ -93,9 +100,7 @@ export default function Certifications() {
         const previousOverflow = document.body.style.overflow;
         document.body.style.overflow = "hidden";
 
-        const focusFrame = requestAnimationFrame(() => {
-            closeBtnRef.current?.focus();
-        });
+        const focusFrame = requestAnimationFrame(() => closeBtnRef.current?.focus());
 
         const handleKeyDown = (event: KeyboardEvent) => {
             if (event.key === "Escape") {
@@ -128,108 +133,128 @@ export default function Certifications() {
         };
     }, [selectedCert]);
 
-    return (
-        <section id="certifications" className="relative px-4 py-16 md:px-6 md:py-24">
-            <div className="mx-auto max-w-6xl">
-                <SectionHeading
-                    index="05"
-                    label="Credentials"
-                    title={[
-                        "Courses & exams",
-                        <span key="l2" className="serif-italic text-muted">I&rsquo;ve completed.</span>,
-                    ]}
-                    intro="Two Udemy course completion certificates in reactive Java and Spring WebFlux, alongside three NPTEL Elite exam certificates in Java, DBMS, and computer networks."
+    const renderCard = (cert: Certificate) => (
+        <button
+            key={cert.id}
+            type="button"
+            onClick={(e) => {
+                triggerRef.current = e.currentTarget;
+                setSelectedCert(cert);
+            }}
+            className="card-lift group flex h-full w-full flex-col overflow-hidden rounded-[12px] border border-line bg-surface-card text-left hover:border-line-strong"
+        >
+            {/* Clean image frame — full certificate visible, zero overlay badges */}
+            <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-line bg-[#fafaf7]">
+                <Image
+                    src={cert.image}
+                    alt={cert.title}
+                    fill
+                    sizes="(max-width: 768px) 92vw, (max-width: 1200px) 46vw, 480px"
+                    className="object-contain p-2 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
+            </div>
 
-                {/* Cards Grid */}
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                    {certificates.map((cert, index) => (
-                        <Reveal key={cert.id} delay={index * 0.06} y={18}>
-                            <button
-                                type="button"
-                                onClick={(e) => {
-                                    triggerRef.current = e.currentTarget;
-                                    setSelectedCert(cert);
-                                }}
-                                className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-line bg-surface/40 text-left transition-all duration-500 hover:border-accent/30 hover:shadow-[0_20px_60px_-20px_rgba(242,134,46,0.12)]"
-                            >
-                                {/* Image */}
-                                <div className="relative aspect-[16/11] w-full overflow-hidden bg-surface-2">
-                                    <Image
-                                        src={cert.image}
-                                        alt={cert.title}
-                                        fill
-                                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                                        className="object-cover object-top opacity-90 transition-all duration-500 group-hover:scale-105 group-hover:opacity-100"
-                                    />
-                                    {/* Badge */}
-                                    <span className="absolute left-3 top-3 rounded-full border border-line-strong bg-background/85 px-2.5 py-1 font-mono text-xs font-medium text-foreground backdrop-blur-md">
-                                        {cert.badge}
-                                    </span>
-                                    {/* Hover overlay */}
-                                    <div className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100">
-                                        <span className="rounded-full bg-foreground px-4 py-2 text-xs font-semibold text-background">
-                                            View certificate
-                                        </span>
-                                    </div>
-                                </div>
+            {/* Metadata neatly inside card padding */}
+            <div className="flex flex-1 flex-col p-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="rounded-full bg-surface px-2.5 py-0.5 font-mono text-xs font-medium text-foreground">
+                        {cert.badge}
+                    </span>
+                    <span className="font-mono text-xs text-muted">
+                        {cert.issuer} · {cert.date}
+                    </span>
+                </div>
 
-                                {/* Content */}
-                                <div className="flex flex-1 flex-col p-5">
-                                    <div className="mb-2 flex items-center justify-between gap-2">
-                                        <span className="text-sm font-medium text-muted">{cert.issuer}</span>
-                                        <span className="font-mono text-xs text-muted">{cert.date}</span>
-                                    </div>
-                                    <h3 className="text-base font-medium leading-snug text-foreground transition-colors duration-300 group-hover:text-accent">
-                                        {cert.title}
-                                    </h3>
-                                    {/* Skill pills */}
-                                    <div className="mt-4 flex flex-wrap gap-1.5">
-                                        {cert.skills.map((skill) => (
-                                            <span
-                                                key={skill}
-                                                className="rounded-full border border-line px-2.5 py-0.5 font-mono text-xs text-muted transition-colors duration-300 group-hover:border-accent/25 group-hover:text-foreground"
-                                            >
-                                                {skill}
-                                            </span>
-                                        ))}
-                                    </div>
-                                </div>
-                            </button>
-                        </Reveal>
+                <h3 className="mt-3 text-base font-medium leading-[1.35] text-foreground group-hover:text-accent">
+                    {cert.title}
+                </h3>
+                <p className="mt-1.5 text-sm text-muted">{cert.detail}</p>
+
+                <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
+                    {cert.skills.map((skill) => (
+                        <span
+                            key={skill}
+                            className="rounded-full border border-line px-2.5 py-0.5 font-mono text-xs text-muted"
+                        >
+                            {skill}
+                        </span>
                     ))}
                 </div>
             </div>
+        </button>
+    );
 
-            {/* Lightbox Modal */}
+    return (
+        <section id="certifications" className="bg-background px-5 py-16 md:px-8 md:py-20">
+            <div className="mx-auto max-w-6xl">
+                <SectionHeading
+                    label="04 · Credentials"
+                    title="Courses and exam certificates"
+                    intro="Two Udemy course completion certificates covering reactive Java and Spring WebFlux, plus three NPTEL Elite exam certificates in Java, DBMS, and computer networks."
+                />
+
+                {/* Balanced 2 + 3 rows — zero orphan slot */}
+                <div className="space-y-8">
+                    <div>
+                        <h3 className="mb-3 font-mono text-xs uppercase tracking-[0.08em] text-muted">
+                            Udemy course completion (2)
+                        </h3>
+                        <div className="grid gap-5 md:grid-cols-2">
+                            {courseCerts.map((cert, i) => (
+                                <Reveal key={cert.id} delay={i * 0.05} className="h-full">
+                                    {renderCard(cert)}
+                                </Reveal>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 className="mb-3 font-mono text-xs uppercase tracking-[0.08em] text-muted">
+                            NPTEL Elite exam certificates (3)
+                        </h3>
+                        <div className="grid gap-5 md:grid-cols-3">
+                            {examCerts.map((cert, i) => (
+                                <Reveal key={cert.id} delay={i * 0.05} className="h-full">
+                                    {renderCard(cert)}
+                                </Reveal>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Accessible Lightbox Modal */}
             <AnimatePresence>
                 {selectedCert && (
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
+                        transition={{ duration: 0.16 }}
                         onClick={() => setSelectedCert(null)}
-                        className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 md:p-8"
+                        className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 md:p-8"
                     >
                         <motion.div
                             ref={dialogRef}
                             role="dialog"
                             aria-modal="true"
                             aria-labelledby="cert-modal-title"
-                            initial={{ scale: 0.94, opacity: 0 }}
+                            initial={{ scale: 0.96, opacity: 0 }}
                             animate={{ scale: 1, opacity: 1 }}
-                            exit={{ scale: 0.94, opacity: 0 }}
-                            transition={{ ease: EASE }}
+                            exit={{ scale: 0.96, opacity: 0 }}
+                            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
                             onClick={(e) => e.stopPropagation()}
-                            className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-line-strong bg-background shadow-2xl"
+                            className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-[12px] border border-line-strong bg-surface-card text-foreground shadow-2xl"
                         >
-                            {/* Header */}
-                            <div className="flex items-center justify-between gap-4 border-b border-line px-6 py-4">
-                                <div>
+                            <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-4 md:px-6">
+                                <div className="min-w-0">
                                     <p className="font-mono text-xs text-accent">
-                                        {selectedCert.issuer} — {selectedCert.date}
+                                        {selectedCert.issuer} · {selectedCert.date}
                                     </p>
-                                    <h3 id="cert-modal-title" className="text-lg font-medium text-foreground">
+                                    <h3
+                                        id="cert-modal-title"
+                                        className="mt-0.5 text-lg font-medium text-foreground"
+                                    >
                                         {selectedCert.title}
                                     </h3>
                                 </div>
@@ -238,9 +263,9 @@ export default function Certifications() {
                                         href={selectedCert.image}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition-colors hover:text-foreground"
-                                        title="Open full image"
                                         aria-label="Open full certificate image in new tab"
+                                        title="Open full image"
+                                        className="grid h-10 w-10 place-items-center rounded-[8px] border border-line-strong bg-background text-foreground transition-colors hover:border-accent hover:text-accent"
                                     >
                                         <ExternalLink size={16} />
                                     </a>
@@ -248,17 +273,17 @@ export default function Certifications() {
                                         ref={closeBtnRef}
                                         type="button"
                                         onClick={() => setSelectedCert(null)}
-                                        className="grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition-colors hover:text-foreground"
-                                        title="Close (Escape)"
                                         aria-label="Close certificate preview"
+                                        title="Close (Escape)"
+                                        className="grid h-10 w-10 place-items-center rounded-[8px] border border-line-strong bg-background text-foreground transition-colors hover:border-accent hover:text-accent"
                                     >
-                                        <X size={16} />
+                                        <X size={18} />
                                     </button>
                                 </div>
                             </div>
-                            {/* Image */}
-                            <div className="flex-1 overflow-auto bg-surface p-4">
-                                <div className="relative mx-auto h-[60vh] max-h-[600px] w-full">
+
+                            <div data-lenis-prevent className="flex-1 overflow-auto bg-surface p-4">
+                                <div className="relative mx-auto h-[58vh] max-h-[580px] w-full">
                                     <Image
                                         src={selectedCert.image}
                                         alt={selectedCert.title}
@@ -268,16 +293,17 @@ export default function Certifications() {
                                     />
                                 </div>
                             </div>
-                            {/* Footer */}
-                            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-6 py-3 text-xs text-muted">
-                                <span>{selectedCert.instructor}</span>
+
+                            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-5 py-3.5 text-sm text-muted md:px-6">
+                                <span>{selectedCert.detail}</span>
                                 <a
                                     href={selectedCert.image}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1.5 rounded-full bg-foreground px-4 py-2 text-xs font-semibold text-background transition-colors hover:bg-accent"
+                                    className="btn-step inline-flex h-10 items-center gap-1.5 rounded-[8px] bg-foreground px-4 text-sm font-medium text-background hover:bg-accent"
                                 >
-                                    Open full resolution <ExternalLink size={12} />
+                                    <span>Open full resolution</span>
+                                    <ExternalLink size={13} aria-hidden="true" />
                                 </a>
                             </div>
                         </motion.div>

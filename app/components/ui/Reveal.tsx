@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 
-export const EASE = [0.16, 1, 0.3, 1] as const;
+export const EASE = [0.22, 1, 0.36, 1] as const;
 
 interface RevealProps {
     children: ReactNode;
@@ -12,14 +12,14 @@ interface RevealProps {
     className?: string;
 }
 
-/** Fades + lifts content into view once, with a soft blur. */
-export function Reveal({ children, delay = 0, y = 28, className }: RevealProps) {
+/** GPU-only opacity + translateY entrance (no blur) that never gets stuck hidden on anchor jumps. */
+export function Reveal({ children, delay = 0, y = 18, className }: RevealProps) {
     return (
         <motion.div
-            initial={{ opacity: 0, y, filter: "blur(6px)" }}
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            initial={{ opacity: 0.001, y }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.8, delay, ease: EASE }}
+            transition={{ duration: 0.55, delay, ease: EASE }}
             className={className}
         >
             {children}
@@ -27,7 +27,7 @@ export function Reveal({ children, delay = 0, y = 28, className }: RevealProps) 
     );
 }
 
-/** Text slides up from behind a mask, line by line. */
+/** Text slides up cleanly from behind an overflow mask. */
 export function MaskLine({
     children,
     delay = 0,
@@ -50,10 +50,10 @@ export function MaskLine({
             <motion.span
                 className="block will-change-transform"
                 variants={{
-                    hidden: { y: "110%" },
+                    hidden: { y: "108%" },
                     visible: { y: "0%" },
                 }}
-                transition={{ duration: 0.95, delay, ease: EASE }}
+                transition={{ duration: 0.72, delay, ease: EASE }}
             >
                 {children}
             </motion.span>

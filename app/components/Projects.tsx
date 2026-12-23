@@ -1,59 +1,73 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, Pause, Play } from "lucide-react";
 import SectionHeading from "./ui/SectionHeading";
+import ArchitectureDiagram, { type DiagramId } from "./ui/ArchitectureDiagram";
 import { Reveal } from "./ui/Reveal";
 
-interface Project {
+interface FeaturedProject {
+    id: DiagramId;
     title: string;
     category: string;
     description: string;
     tech: string[];
-    github?: string;
-    repoNote?: string;
-    artifacts?: string[];
-    featured?: boolean;
+    artifacts: string[];
+    github: string;
 }
 
-const projects: Project[] = [
+interface IndexProject {
+    title: string;
+    category: string;
+    description: string;
+    tech: string[];
+    artifacts?: string[];
+    github?: string;
+    repoNote?: string;
+}
+
+const featuredProjects: FeaturedProject[] = [
     {
+        id: "neptune",
         title: "Neptune Bank",
-        category: "Banking Microservices",
+        category: "Banking microservices",
         description:
-            "Modular banking system in Java 21 and Spring Boot organized as separate Gradle service projects — including auth, user, account, transaction, card, loan, employee, messaging, and WhatsApp automation modules — routed through a reactive Spring Cloud Gateway (WebFlux). Includes Spring Security / JWT setup, Spring Data JPA, Vaadin UI in banking_service, and Docker Compose config.",
-        tech: ["Java 21", "Spring Boot 3.5", "Spring Cloud Gateway", "WebFlux", "Gradle", "Docker Compose"],
-        github: "https://github.com/ubinox-pi/Banking-System",
+            "Modular banking system in Java 21 and Spring Boot organized as separate Gradle service projects — auth, user, account, transaction, card, loan, employee, messaging, and WhatsApp automation modules — routed through a reactive Spring Cloud Gateway (WebFlux). Includes Spring Security / JWT setup, Spring Data JPA, Vaadin UI in banking_service, and Docker Compose config.",
+        tech: ["Java 21", "Spring Boot 3.5", "Spring Cloud Gateway", "WebFlux", "Gradle", "PostgreSQL"],
         artifacts: ["README", "Docker Compose"],
-        featured: true,
+        github: "https://github.com/ubinox-pi/Banking-System",
     },
     {
+        id: "convo",
         title: "Convo",
-        category: "Real-Time Chat & Signaling",
+        category: "Real-time chat & signaling",
         description:
             "Chat and signaling backend in Java 25 and Spring Boot 4.0.1 using WebSocket/STOMP controllers, WebRTC signaling endpoints, PostgreSQL, Redis-backed sessions, Firebase Admin messaging, Resilience4j circuit breakers, and Actuator/Prometheus metrics. Includes compose.yaml for Postgres and Redis; the default branch root currently has no README.",
         tech: ["Java 25", "Spring Boot 4.0", "WebSocket", "PostgreSQL", "Redis", "Firebase Admin"],
-        github: "https://github.com/ubinox-pi/Convo",
         artifacts: ["compose.yaml", "No README yet"],
-        featured: true,
+        github: "https://github.com/ubinox-pi/Convo",
     },
     {
+        id: "lovable",
         title: "Lovable Clone",
-        category: "Spring AI Sandbox Platform",
+        category: "Spring AI sandbox platform",
         description:
             "AI-assisted web development platform built with Java 25, Spring Boot 4.1, and Spring AI 2.0 for conversational app scaffolding via SSE streaming. Pairs Kubernetes (Fabric8) sandbox orchestration and a Node.js reverse proxy with MinIO S3 storage, Redis, and PostgreSQL with pgvector. Includes README, Docker Compose, and k8s manifests.",
         tech: ["Java 25", "Spring Boot 4.1", "Spring AI 2.0", "Kubernetes", "MinIO", "PostgreSQL"],
-        github: "https://github.com/ubinox-pi/lovable",
         artifacts: ["README", "Docker Compose", "k8s"],
-        featured: true,
+        github: "https://github.com/ubinox-pi/lovable",
     },
+];
+
+const otherProjects: IndexProject[] = [
     {
         title: "ANONET",
-        category: "P2P Encrypted File Transfer",
+        category: "P2P encrypted file transfer",
         description:
             "Source-available (non-commercial) Java 25 and JavaFX desktop application for encrypted peer-to-peer file transfer. Includes deterministic EC seed identities, LAN peer discovery, DHT username lookup, NAT detection with UDP hole punching, relay and onion-routing fallback primitives, plus a Next.js 16 site and Dockerfile.",
-        tech: ["Java 25", "JavaFX", "P2P / DHT", "Cryptography", "Next.js 16", "Dockerfile"],
-        github: "https://github.com/ubinox-pi/anonet",
+        tech: ["Java 25", "JavaFX", "P2P / DHT", "Cryptography", "Next.js 16"],
         artifacts: ["README", "Dockerfile"],
+        github: "https://github.com/ubinox-pi/anonet",
     },
     {
         title: "Airbnb Clone",
@@ -65,73 +79,220 @@ const projects: Project[] = [
     },
     {
         title: "LinkedIn Clone",
-        category: "Microservices Social Platform",
+        category: "Microservices social platform",
         description:
             "Learning and demo microservices platform with user, post, connections, notification, and uploader services alongside an API gateway and Eureka discovery server. Uses PostgreSQL for relational data, Neo4j for connection graphs, Apache Kafka with Zookeeper for async messaging, Docker Compose, and Kubernetes manifests.",
         tech: ["Java 21", "Spring Boot", "Apache Kafka", "Neo4j", "PostgreSQL", "Docker", "Kubernetes"],
-        github: "https://github.com/ubinox-pi/linkdin-clone",
         artifacts: ["README", "Docker Compose", "k8s"],
+        github: "https://github.com/ubinox-pi/linkdin-clone",
     },
     {
         title: "Vertex",
-        category: "Android App",
+        category: "Android app",
         description:
             "Android application (Java/Kotlin) with a C++ CMake native module, integrating Firebase Auth, Realtime Database, Storage, Crashlytics, and Messaging alongside Retrofit/OkHttp and OneSignal. The default branch root currently has no README or Docker configuration.",
         tech: ["Android SDK", "Java / Kotlin", "Firebase", "Retrofit", "Gradle"],
-        github: "https://github.com/ubinox-pi/Vertex",
         artifacts: ["No README", "No Docker"],
+        github: "https://github.com/ubinox-pi/Vertex",
     },
     {
         title: "Love Calculator App",
-        category: "Android Hobby App",
+        category: "Android hobby app",
         description:
             "Small Android app built with Java and Firebase Realtime Database that computes a playful percentage from ASCII sums of two names, shows random quote dialogs, and stores inputs in Firebase. Includes a README; no Docker configuration.",
         tech: ["Android SDK", "Java", "Firebase", "XML Layouts"],
-        github: "https://github.com/ubinox-pi/Love-Calculator-App",
         artifacts: ["README", "No Docker"],
+        github: "https://github.com/ubinox-pi/Love-Calculator-App",
     },
 ];
 
 export default function Projects() {
+    const [diagramsPaused, setDiagramsPaused] = useState(false);
+
     return (
-        <section id="projects" className="relative px-4 py-16 md:px-6 md:py-24">
+        <section
+            id="projects"
+            data-tone="dark"
+            className="bg-dark-bg px-5 py-16 text-dark-fg md:px-8 md:py-20"
+        >
             <div className="mx-auto max-w-6xl">
                 <SectionHeading
-                    index="04"
-                    label="Work"
-                    title={[
-                        "Selected systems",
-                        <span key="l2" className="serif-italic text-muted">I&rsquo;ve built.</span>,
-                    ]}
-                    intro="Self-initiated backend, desktop, and mobile projects. README documentation and Docker or Kubernetes configs vary by repository and are noted on each entry."
+                    tone="dark"
+                    label="01 · Selected work"
+                    title="Systems built from scratch"
+                    intro="Self-initiated backend, desktop, and mobile projects. README documentation and Docker or Kubernetes configs vary by repository and are marked on each entry."
                     aside={
-                        <a
-                            href="https://github.com/ubinox-pi"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="link-underline inline-flex items-center gap-1.5 font-mono text-xs text-accent"
-                        >
-                            Full GitHub <ArrowUpRight size={14} />
-                        </a>
+                        <div className="flex flex-wrap items-center gap-3">
+                            <button
+                                type="button"
+                                onClick={() => setDiagramsPaused((p) => !p)}
+                                aria-pressed={diagramsPaused}
+                                className="inline-flex h-10 items-center gap-2 rounded-[8px] border border-dark-line bg-dark-surface px-3.5 font-mono text-xs text-dark-fg transition-colors hover:border-dark-line-strong"
+                            >
+                                {diagramsPaused ? <Play size={13} /> : <Pause size={13} />}
+                                <span>{diagramsPaused ? "Play flows" : "Pause flows"}</span>
+                            </button>
+                            <a
+                                href="https://github.com/ubinox-pi"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="link-draw inline-flex items-center gap-1.5 font-mono text-xs font-medium text-dark-accent"
+                            >
+                                <span>GitHub profile</span>
+                                <ArrowUpRight size={14} aria-hidden="true" />
+                            </a>
+                        </div>
                     }
                 />
 
-                {/* Project list — editorial table style */}
-                <div className="border-t border-line-strong">
-                    {projects.map((project, i) => {
-                        const rowContent = (
-                            <>
-                                {/* Index + Category */}
-                                <div className="md:col-span-3">
-                                    <span className="font-mono text-xs uppercase tracking-[0.12em] text-muted">
-                                        {String(i + 1).padStart(2, "0")} — {project.category}
+                {/* Bento 1 + 2 Featured Systems */}
+                <div className="grid gap-5 lg:grid-cols-12">
+                    {/* Flagship Wide Card */}
+                    {(() => {
+                        const flagship = featuredProjects[0];
+                        return (
+                            <Reveal className="lg:col-span-12">
+                            <article className="card-lift-dark grid gap-6 rounded-[12px] border border-dark-line bg-dark-surface p-6 lg:grid-cols-12 lg:items-center lg:gap-8 lg:p-7">
+                                <div className="flex flex-col justify-between gap-5 lg:col-span-5">
+                                    <div>
+                                        <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+                                            <span className="text-dark-accent">Featured · 01</span>
+                                            <span className="text-dark-muted">· {flagship.category}</span>
+                                        </div>
+                                        <h3 className="mt-2.5 text-2xl font-medium tracking-[-0.02em] text-dark-fg md:text-[1.75rem]">
+                                            {flagship.title}
+                                        </h3>
+                                        <p className="mt-3 text-[15px] leading-[1.6] text-dark-muted">
+                                            {flagship.description}
+                                        </p>
+                                    </div>
+
+                                    <div className="space-y-4">
+                                        <div className="flex flex-wrap gap-1.5">
+                                            {flagship.artifacts.map((a) => (
+                                                <span
+                                                    key={a}
+                                                    className="rounded-full border border-dark-line-strong bg-dark-surface-2 px-2.5 py-0.5 font-mono text-xs text-dark-fg"
+                                                >
+                                                    {a}
+                                                </span>
+                                            ))}
+                                            {flagship.tech.map((t) => (
+                                                <span
+                                                    key={t}
+                                                    className="rounded-full border border-dark-line px-2.5 py-0.5 font-mono text-xs text-dark-muted"
+                                                >
+                                                    {t}
+                                                </span>
+                                            ))}
+                                        </div>
+                                        <a
+                                            href={flagship.github}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="btn-step inline-flex h-10 items-center gap-2 rounded-[8px] bg-dark-fg px-4 text-sm font-medium text-dark-bg hover:bg-dark-accent hover:text-[#141311]"
+                                        >
+                                            <span>View source on GitHub</span>
+                                            <ArrowUpRight size={15} aria-hidden="true" />
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div className="lg:col-span-7">
+                                    <ArchitectureDiagram id={flagship.id} paused={diagramsPaused} />
+                                </div>
+                            </article>
+                            </Reveal>
+                        );
+                    })()}
+
+                    {/* Two Side-by-Side Featured Cards */}
+                    {featuredProjects.slice(1).map((project, idx) => (
+                        <Reveal key={project.id} delay={0.06 + idx * 0.06} className="lg:col-span-6">
+                        <article
+                            className="card-lift-dark flex h-full flex-col justify-between gap-5 rounded-[12px] border border-dark-line bg-dark-surface p-6"
+                        >
+                            <div>
+                                <div className="mb-4 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                                    <span>
+                                        <span className="text-dark-accent">
+                                            Featured · 0{idx + 2}
+                                        </span>
+                                        <span className="text-dark-muted"> · {project.category}</span>
                                     </span>
-                                    {project.artifacts && project.artifacts.length > 0 && (
+                                    <div className="flex flex-wrap gap-1.5">
+                                        {project.artifacts.map((a) => (
+                                            <span
+                                                key={a}
+                                                className="rounded-full border border-dark-line-strong bg-dark-surface-2 px-2.5 py-0.5 font-mono text-xs text-dark-fg"
+                                            >
+                                                {a}
+                                            </span>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <ArchitectureDiagram
+                                    id={project.id}
+                                    paused={diagramsPaused}
+                                    compact
+                                />
+
+                                <h3 className="mt-5 text-[1.375rem] font-medium tracking-[-0.02em] text-dark-fg">
+                                    {project.title}
+                                </h3>
+                                <p className="mt-2.5 text-[15px] leading-[1.6] text-dark-muted">
+                                    {project.description}
+                                </p>
+                            </div>
+
+                            <div className="space-y-4 border-t border-dark-line pt-4">
+                                <div className="flex flex-wrap gap-1.5">
+                                    {project.tech.map((t) => (
+                                        <span
+                                            key={t}
+                                            className="rounded-full border border-dark-line px-2.5 py-0.5 font-mono text-xs text-dark-muted"
+                                        >
+                                            {t}
+                                        </span>
+                                    ))}
+                                </div>
+                                <a
+                                    href={project.github}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="link-draw inline-flex items-center gap-1.5 font-mono text-xs font-medium text-dark-accent"
+                                >
+                                    <span>View source on GitHub</span>
+                                    <ArrowUpRight size={14} aria-hidden="true" />
+                                </a>
+                            </div>
+                        </article>
+                        </Reveal>
+                    ))}
+                </div>
+
+                {/* Additional Projects — Ruled Index */}
+                <div className="mt-12">
+                    <h3 className="mb-4 font-mono text-xs uppercase tracking-[0.1em] text-dark-muted">
+                        More repositories
+                    </h3>
+                    <div className="divide-y divide-dark-line border-y border-dark-line">
+                        {otherProjects.map((project, i) => (
+                            <Reveal key={project.title} delay={i * 0.035} y={14}>
+                            <div
+                                className="grid gap-4 py-6 md:grid-cols-12 md:items-start md:gap-6"
+                            >
+                                <div className="md:col-span-3">
+                                    <p className="font-mono text-xs text-dark-muted">
+                                        0{i + 4} · {project.category}
+                                    </p>
+                                    {project.artifacts && (
                                         <div className="mt-2 flex flex-wrap gap-1.5">
                                             {project.artifacts.map((a) => (
                                                 <span
                                                     key={a}
-                                                    className="rounded-full border border-line-strong bg-surface/60 px-2.5 py-0.5 font-mono text-[11px] text-muted"
+                                                    className="rounded-full border border-dark-line-strong bg-dark-surface px-2.5 py-0.5 font-mono text-xs text-dark-fg"
                                                 >
                                                     {a}
                                                 </span>
@@ -139,66 +300,47 @@ export default function Projects() {
                                         </div>
                                     )}
                                     {project.repoNote && (
-                                        <p className="mt-2 font-mono text-[11px] text-accent">
+                                        <p className="mt-2 font-mono text-xs text-dark-accent">
                                             {project.repoNote}
                                         </p>
                                     )}
                                 </div>
 
-                                {/* Title + Complete Description */}
                                 <div className="md:col-span-6">
-                                    <h3 className="flex items-center gap-3 text-xl font-medium text-foreground transition-colors duration-300 group-hover:text-accent md:text-2xl">
-                                        {project.title}
-                                        {project.featured && (
-                                            <span className="rounded-full border border-accent/40 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-accent">
-                                                Featured
-                                            </span>
+                                    <h4 className="text-xl font-medium text-dark-fg">
+                                        {project.github ? (
+                                            <a
+                                                href={project.github}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-1.5 transition-colors hover:text-dark-accent"
+                                            >
+                                                <span>{project.title}</span>
+                                                <ArrowUpRight size={17} aria-hidden="true" />
+                                            </a>
+                                        ) : (
+                                            <span>{project.title}</span>
                                         )}
-                                        {project.github && (
-                                            <ArrowUpRight
-                                                size={18}
-                                                className="ml-auto shrink-0 text-muted opacity-70 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent group-hover:opacity-100"
-                                            />
-                                        )}
-                                    </h3>
-                                    <p className="mt-2.5 text-[15px] leading-relaxed text-muted">
+                                    </h4>
+                                    <p className="mt-2 text-[15px] leading-[1.6] text-dark-muted">
                                         {project.description}
                                     </p>
                                 </div>
 
-                                {/* Full Tech Stack Pills */}
                                 <div className="flex flex-wrap gap-1.5 md:col-span-3 md:justify-end">
                                     {project.tech.map((t) => (
                                         <span
                                             key={t}
-                                            className="rounded-full border border-line px-2.5 py-0.5 font-mono text-xs text-muted transition-colors duration-300 group-hover:border-accent/30 group-hover:text-foreground"
+                                            className="rounded-full border border-dark-line px-2.5 py-0.5 font-mono text-xs text-dark-muted"
                                         >
                                             {t}
                                         </span>
                                     ))}
                                 </div>
-                            </>
-                        );
-
-                        return (
-                            <Reveal key={project.title} delay={i * 0.05} y={16}>
-                                {project.github ? (
-                                    <a
-                                        href={project.github}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="group grid gap-4 border-b border-line py-6 transition-colors duration-500 hover:bg-surface/40 md:grid-cols-12 md:items-start md:gap-6 md:py-7"
-                                    >
-                                        {rowContent}
-                                    </a>
-                                ) : (
-                                    <div className="grid gap-4 border-b border-line py-6 md:grid-cols-12 md:items-start md:gap-6 md:py-7">
-                                        {rowContent}
-                                    </div>
-                                )}
+                            </div>
                             </Reveal>
-                        );
-                    })}
+                        ))}
+                    </div>
                 </div>
             </div>
         </section>

@@ -51,12 +51,8 @@ export default function Contact() {
         <section id="contact" className="relative px-4 py-16 md:px-6 md:py-24">
             <div className="mx-auto max-w-4xl">
                 <SectionHeading
-                    index="07"
-                    label="Contact"
-                    title={[
-                        "Let\u2019s build",
-                        <span key="l2" className="serif-italic text-muted">something together.</span>,
-                    ]}
+                    label="06 · Contact"
+                    title="Let’s build something together"
                     intro={
                         <>
                             I&rsquo;m open to{" "}

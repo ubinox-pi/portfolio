@@ -1,16 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { EASE } from "./ui/Reveal";
 
 const navItems = [
-    { name: "About", id: "about" },
-    { name: "Stack", id: "skills" },
-    { name: "Now", id: "experience" },
     { name: "Work", id: "projects" },
+    { name: "Stack", id: "skills" },
+    { name: "About", id: "about" },
     { name: "Credentials", id: "certifications" },
     { name: "Writing", id: "blog" },
     { name: "Contact", id: "contact" },
@@ -18,20 +17,12 @@ const navItems = [
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
-    const [scrolled, setScrolled] = useState(false);
     const [active, setActive] = useState<string>("");
-
+    const toggleRef = useRef<HTMLButtonElement>(null);
+    const wasOpenRef = useRef(false);
     const { scrollYProgress } = useScroll();
-    const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
+    const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 });
 
-    useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 24);
-        onScroll();
-        window.addEventListener("scroll", onScroll, { passive: true });
-        return () => window.removeEventListener("scroll", onScroll);
-    }, []);
-
-    // Scroll-spy: highlight the section currently in the middle of the viewport
     useEffect(() => {
         const observer = new IntersectionObserver(
             (entries) => {
@@ -39,7 +30,7 @@ export default function Navbar() {
                     if (entry.isIntersecting) setActive(entry.target.id);
                 });
             },
-            { rootMargin: "-45% 0px -50% 0px" }
+            { rootMargin: "-42% 0px -50% 0px" }
         );
         navItems.forEach(({ id }) => {
             const el = document.getElementById(id);
@@ -49,140 +40,160 @@ export default function Navbar() {
     }, []);
 
     useEffect(() => {
-        document.body.style.overflow = isOpen ? "hidden" : "";
+        if (!isOpen) {
+            if (wasOpenRef.current) {
+                wasOpenRef.current = false;
+                requestAnimationFrame(() => toggleRef.current?.focus());
+            }
+            return;
+        }
+
+        wasOpenRef.current = true;
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") {
+                event.preventDefault();
+                setIsOpen(false);
+            }
+        };
+        document.addEventListener("keydown", onKeyDown);
         return () => {
-            document.body.style.overflow = "";
+            document.body.style.overflow = previousOverflow;
+            document.removeEventListener("keydown", onKeyDown);
         };
     }, [isOpen]);
 
     return (
         <>
-            {/* Reading progress */}
-            <motion.div
-                style={{ scaleX: progress }}
-                className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-accent"
-                aria-hidden="true"
-            />
-
-            <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4">
-                <motion.nav
-                    initial={{ y: -30, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{ duration: 0.9, ease: EASE, delay: 0.1 }}
-                    className={`flex w-full max-w-6xl items-center justify-between rounded-full py-2 pl-3 pr-2 transition-all duration-500 ${
-                        scrolled ? "glass" : "border border-transparent"
-                    }`}
+            <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-background">
+                <nav
+                    className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5 md:h-16 md:px-8"
                     aria-label="Primary"
                 >
-                    {/* Monogram */}
-                    <Link href="/" className="group flex items-center gap-3" aria-label="Ramjee Prasad — home">
-                        <span className="relative grid h-9 w-9 place-items-center rounded-full border border-line-strong bg-surface font-serif text-lg italic text-foreground transition-colors duration-300 group-hover:border-accent group-hover:text-accent">
+                    {/* Monogram & Wordmark */}
+                    <Link
+                        href="/"
+                        className="group flex shrink-0 items-center gap-2.5"
+                        aria-label="Ramjee Prasad — home"
+                    >
+                        <span className="grid h-8 w-8 place-items-center rounded-[6px] bg-foreground font-mono text-xs font-medium text-background transition-colors duration-150 group-hover:bg-accent">
                             rp
                         </span>
-                        <span className="hidden flex-col leading-tight sm:flex">
-                            <span className="text-sm font-semibold tracking-tight text-foreground">Ramjee Prasad</span>
-                            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Backend · Java</span>
+                        <span className="text-[15px] font-medium tracking-[-0.015em] text-foreground">
+                            Ramjee Prasad
                         </span>
                     </Link>
 
-                    {/* Desktop links */}
-                    <ul className="hidden items-center lg:flex">
+                    {/* Desktop Links */}
+                    <ul className="hidden items-center gap-1 lg:flex">
                         {navItems.map((item) => {
                             const isActive = active === item.id;
                             return (
-                                <li key={item.id} className="relative">
+                                <li key={item.id}>
                                     <a
                                         href={`/#${item.id}`}
-                                        className={`relative z-10 block px-3.5 py-2 text-sm transition-colors duration-300 ${
-                                            isActive ? "text-foreground" : "text-muted hover:text-foreground"
+                                        aria-current={isActive ? "location" : undefined}
+                                        className={`link-draw inline-flex items-center px-3 py-2 text-sm font-medium transition-colors ${
+                                            isActive
+                                                ? "text-foreground underline decoration-accent decoration-2 underline-offset-8"
+                                                : "text-muted hover:text-foreground"
                                         }`}
                                     >
                                         {item.name}
                                     </a>
-                                    {isActive && (
-                                        <motion.span
-                                            layoutId="nav-active"
-                                            className="absolute inset-0 rounded-full bg-white/[0.06] ring-1 ring-inset ring-white/[0.06]"
-                                            transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                                        />
-                                    )}
                                 </li>
                             );
                         })}
                     </ul>
 
+                    {/* Actions */}
                     <div className="flex items-center gap-2">
                         <Link
                             href="/resume"
-                            className="group hidden items-center gap-1.5 rounded-full bg-foreground px-4 py-2 text-[13px] font-semibold text-background transition-colors duration-300 hover:bg-accent sm:inline-flex"
+                            className="btn-step inline-flex h-10 items-center gap-1.5 rounded-[8px] bg-foreground px-4 text-sm font-medium text-background hover:bg-accent"
                         >
-                            Résumé
-                            <ArrowUpRight size={14} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                            <span>Résumé</span>
+                            <ArrowUpRight size={14} aria-hidden="true" />
                         </Link>
 
-                        {/* Mobile toggle */}
                         <button
+                            ref={toggleRef}
+                            type="button"
                             onClick={() => setIsOpen((v) => !v)}
-                            className="relative grid h-10 w-10 place-items-center rounded-full border border-line-strong lg:hidden"
+                            className="grid h-11 w-11 place-items-center rounded-[8px] border border-line-strong bg-surface-card text-foreground lg:hidden"
                             aria-label={isOpen ? "Close menu" : "Open menu"}
                             aria-expanded={isOpen}
+                            aria-controls="mobile-nav-sheet"
                         >
-                            <span
-                                className={`absolute h-px w-4 bg-foreground transition-transform duration-300 ${
-                                    isOpen ? "rotate-45" : "-translate-y-[3px]"
-                                }`}
-                            />
-                            <span
-                                className={`absolute h-px w-4 bg-foreground transition-transform duration-300 ${
-                                    isOpen ? "-rotate-45" : "translate-y-[3px]"
-                                }`}
-                            />
+                            {isOpen ? <X size={19} /> : <Menu size={19} />}
                         </button>
                     </div>
-                </motion.nav>
+                </nav>
+
+                {/* Subtle scroll progress hairline */}
+                <motion.div
+                    style={{ scaleX }}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-accent/85"
+                />
             </header>
 
-            {/* Mobile full-screen menu */}
+            {/* Mobile full-screen menu sheet */}
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
-                        initial={{ clipPath: "circle(0% at calc(100% - 44px) 40px)" }}
-                        animate={{ clipPath: "circle(150% at calc(100% - 44px) 40px)" }}
-                        exit={{ clipPath: "circle(0% at calc(100% - 44px) 40px)" }}
-                        transition={{ duration: 0.7, ease: EASE }}
-                        className="fixed inset-0 z-40 flex flex-col justify-between bg-surface px-6 pb-10 pt-28 lg:hidden"
+                        id="mobile-nav-sheet"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Mobile navigation"
+                        data-lenis-prevent
+                        initial={{ opacity: 0, y: -12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -10 }}
+                        transition={{ duration: 0.24, ease: EASE }}
+                        className="fixed inset-x-0 bottom-0 top-14 z-40 flex flex-col justify-between bg-background px-5 pb-8 pt-6 lg:hidden"
                     >
-                        <ul className="space-y-1">
+                        <ul className="divide-y divide-line border-y border-line">
                             {navItems.map((item, i) => (
-                                <li key={item.id} className="overflow-hidden">
-                                    <motion.a
+                                <motion.li
+                                    key={item.id}
+                                    initial={{ opacity: 0, x: -10 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    transition={{ duration: 0.28, delay: 0.04 + i * 0.035, ease: EASE }}
+                                >
+                                    <a
                                         href={`/#${item.id}`}
                                         onClick={() => setIsOpen(false)}
-                                        initial={{ y: "100%" }}
-                                        animate={{ y: 0 }}
-                                        transition={{ duration: 0.7, delay: 0.15 + i * 0.05, ease: EASE }}
-                                        className="flex items-baseline gap-4 py-1 font-serif text-5xl text-foreground"
+                                        className="flex h-14 items-center justify-between text-lg font-medium text-foreground transition-colors hover:text-accent"
                                     >
-                                        <span className="font-mono text-xs text-accent">0{i + 1}</span>
-                                        {item.name}
-                                    </motion.a>
-                                </li>
+                                        <span>{item.name}</span>
+                                        <span className="font-mono text-xs text-muted">
+                                            {String(i + 1).padStart(2, "0")}
+                                        </span>
+                                    </a>
+                                </motion.li>
                             ))}
                         </ul>
+
                         <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ delay: 0.5 }}
-                            className="flex items-center justify-between border-t border-line pt-6"
+                            initial={{ opacity: 0, y: 8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.3, delay: 0.22, ease: EASE }}
+                            className="space-y-4"
                         >
                             <Link
                                 href="/resume"
                                 onClick={() => setIsOpen(false)}
-                                className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background"
+                                className="btn-step flex h-12 w-full items-center justify-center gap-2 rounded-[8px] bg-foreground text-base font-medium text-background hover:bg-accent"
                             >
-                                View Résumé <ArrowUpRight size={15} />
+                                Open résumé
+                                <ArrowUpRight size={16} aria-hidden="true" />
                             </Link>
-                            <span className="font-mono text-xs uppercase tracking-[0.18em] text-muted">Jamshedpur, IN</span>
+                            <p className="text-center font-mono text-xs text-muted">
+                                Jamshedpur, India · Java &amp; Spring Backend
+                            </p>
                         </motion.div>
                     </motion.div>
                 )}

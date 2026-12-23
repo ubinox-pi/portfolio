@@ -1,35 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Onest, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import "lenis/dist/lenis.css";
 import "./globals.css";
-import AmbientBackground from "./components/AmbientBackground";
-import SmoothScroll from "./components/ui/SmoothScroll";
 import JsonLd from "./components/JsonLd";
+import MotionProvider from "./components/ui/MotionProvider";
 import { Analytics } from "@vercel/analytics/next";
 
-const hanken = Hanken_Grotesk({
-  variable: "--font-hanken",
+const onest = Onest({
+  variable: "--font-onest",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
 const jetbrains = JetBrains_Mono({
   variable: "--font-jetbrains",
   subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0f0d0b",
+  themeColor: "#f7f7f4",
   width: "device-width",
   initialScale: 1,
 };
@@ -609,7 +602,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${onest.variable} ${jetbrains.variable}`} suppressHydrationWarning>
       <head>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-8T2L676SSV"
@@ -626,18 +619,13 @@ export default function RootLayout({
         <JsonLd />
       </head>
       <body
-        className={`${hanken.variable} ${instrument.variable} ${jetbrains.variable} antialiased relative`}
+        className="bg-background text-foreground antialiased"
         suppressHydrationWarning
       >
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
-        <SmoothScroll />
-        <AmbientBackground />
-
-        <div className="relative z-10">
-          {children}
-        </div>
+        <MotionProvider>{children}</MotionProvider>
         <Analytics />
       </body>
     </html>

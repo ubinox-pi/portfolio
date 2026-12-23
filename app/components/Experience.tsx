@@ -10,12 +10,8 @@ export default function Experience() {
         <section id="experience" className="relative px-4 py-16 md:px-6 md:py-24">
             <div className="mx-auto max-w-4xl">
                 <SectionHeading
-                    index="03"
-                    label="Now"
-                    title={[
-                        "No corporate badge",
-                        <span key="l2" className="serif-italic text-muted">yet — just steady work.</span>,
-                    ]}
+                    label="03 · Now"
+                    title="No corporate badge yet — just steady work"
                     intro="A candid snapshot of where I am, the projects I have built independently, and my readiness to contribute to an engineering team."
                 />
 

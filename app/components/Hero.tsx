@@ -1,277 +1,240 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, Coffee, Github, Linkedin } from "lucide-react";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Pause, Play } from "lucide-react";
+import ArchitectureDiagram, { type DiagramId } from "./ui/ArchitectureDiagram";
 import { EASE, MaskLine } from "./ui/Reveal";
 
-const stack = [
-    "Java 25",
-    "Spring Boot 4",
-    "Spring WebFlux",
-    "Apache Kafka",
-    "PostgreSQL",
-    "Redis",
-    "Docker",
-    "Kubernetes",
-    "Spring AI",
-    "Project Reactor",
-    "Neo4j",
-    "Spring Security",
-];
-
-const stats = [
-    { value: "10+", label: "Banking service modules" },
-    { value: "05", label: "Completed certifications" },
-    { value: "07", label: "Technical articles" },
-    { value: "’27", label: "B.Tech CSE, graduating" },
-];
-
-function useISTClock() {
-    const [time, setTime] = useState<string | null>(null);
-    useEffect(() => {
-        const fmt = new Intl.DateTimeFormat("en-GB", {
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
-            hour12: false,
-            timeZone: "Asia/Kolkata",
-        });
-        const tick = () => setTime(fmt.format(new Date()));
-        tick();
-        const id = setInterval(tick, 1000);
-        return () => clearInterval(id);
-    }, []);
-    return time;
+interface WorkbenchTab {
+    id: DiagramId;
+    label: string;
+    stack: string;
+    repoUrl: string;
+    repoLabel: string;
+    status: string;
+    note: string;
 }
 
-function PortraitCard() {
-    const ref = useRef<HTMLDivElement>(null);
-    const mx = useMotionValue(0);
-    const my = useMotionValue(0);
-    const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [7, -7]), { stiffness: 150, damping: 18 });
-    const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-9, 9]), { stiffness: 150, damping: 18 });
-    const glareX = useTransform(mx, [-0.5, 0.5], ["0%", "100%"]);
-
-    const onMove = (e: React.MouseEvent) => {
-        const rect = ref.current?.getBoundingClientRect();
-        if (!rect) return;
-        mx.set((e.clientX - rect.left) / rect.width - 0.5);
-        my.set((e.clientY - rect.top) / rect.height - 0.5);
-    };
-    const onLeave = () => {
-        mx.set(0);
-        my.set(0);
-    };
-
-    return (
-        <div className="relative mx-auto w-full max-w-[340px] [perspective:1100px]">
-            <motion.div
-                ref={ref}
-                onMouseMove={onMove}
-                onMouseLeave={onLeave}
-                style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-                className="glass group relative rounded-[22px] p-2.5"
-            >
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[16px] bg-surface-2">
-                    <Image
-                        src="/ramjee_passport.png"
-                        alt="Portrait of Ramjee Prasad, backend developer"
-                        fill
-                        priority
-                        sizes="(max-width: 1024px) 80vw, 340px"
-                        className="object-cover object-top grayscale-[40%] sepia-[12%] transition-all duration-700 group-hover:scale-[1.03] group-hover:grayscale-0 group-hover:sepia-0"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                    {/* moving glare */}
-                    <motion.div
-                        style={{ left: glareX }}
-                        className="pointer-events-none absolute -top-1/2 h-[200%] w-1/3 -translate-x-1/2 rotate-12 bg-white/[0.07] blur-2xl"
-                    />
-                    <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-white/90">
-                        <span>Fig. 01 — The author</span>
-                        <span>2026</span>
-                    </div>
-                </div>
-                <div className="flex items-center justify-between px-2 pb-1 pt-3 font-mono text-xs text-muted">
-                    <span className="flex items-center gap-2">
-                        <span className="relative flex h-1.5 w-1.5">
-                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/70" />
-                            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                        </span>
-                        Open to opportunities
-                    </span>
-                    <span>JSR · IN</span>
-                </div>
-            </motion.div>
-
-            {/* Rotating stamp */}
-            <motion.div
-                initial={{ scale: 0, rotate: -40 }}
-                animate={{ scale: 1, rotate: 0 }}
-                transition={{ duration: 1, delay: 1.1, ease: EASE }}
-                className="absolute -top-9 -left-4 grid h-[108px] w-[108px] place-items-center rounded-full bg-accent text-[#1a0f05] shadow-[0_20px_40px_-12px_rgba(242,134,46,0.45)] sm:-top-10 sm:-left-10 sm:h-[118px] sm:w-[118px]"
-            >
-                <svg viewBox="0 0 120 120" className="absolute inset-0 h-full w-full animate-spin-slow" aria-hidden="true">
-                    <defs>
-                        <path id="stamp-circle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" />
-                    </defs>
-                    <text fontSize="10" fontFamily="var(--font-jetbrains)" fontWeight={600} fill="currentColor">
-                        <textPath href="#stamp-circle" textLength="272" lengthAdjust="spacing">
-                            OPEN TO WORK · BACKEND · JAVA ·
-                        </textPath>
-                    </text>
-                </svg>
-                <Coffee size={26} strokeWidth={1.75} />
-            </motion.div>
-        </div>
-    );
-}
+const workbenchTabs: WorkbenchTab[] = [
+    {
+        id: "neptune",
+        label: "Neptune Bank",
+        stack: "Java 21 · Spring Boot 3.5 · Gradle",
+        repoUrl: "https://github.com/ubinox-pi/Banking-System",
+        repoLabel: "ubinox-pi/Banking-System",
+        status: "README · Docker Compose",
+        note: "Reactive Spring Cloud Gateway routing separate auth, account, transaction, card, loan, and messaging modules.",
+    },
+    {
+        id: "lovable",
+        label: "Lovable Clone",
+        stack: "Java 25 · Spring Boot 4.1 · Spring AI 2.0",
+        repoUrl: "https://github.com/ubinox-pi/lovable",
+        repoLabel: "ubinox-pi/lovable",
+        status: "README · Docker Compose · k8s",
+        note: "SSE agentic streaming paired with Fabric8 Kubernetes sandbox orchestration, MinIO sync, Redis, and pgvector.",
+    },
+    {
+        id: "convo",
+        label: "Convo",
+        stack: "Java 25 · Spring Boot 4.0.1 · Maven",
+        repoUrl: "https://github.com/ubinox-pi/Convo",
+        repoLabel: "ubinox-pi/Convo",
+        status: "compose.yaml · No README yet",
+        note: "WebSocket/STOMP chat and WebRTC signaling backend with PostgreSQL 18, Redis sessions, and Firebase Admin push.",
+    },
+];
 
 export default function Hero() {
-    const time = useISTClock();
+    const [activeId, setActiveId] = useState<DiagramId>("neptune");
+    const [paused, setPaused] = useState(false);
+
+    const active = workbenchTabs.find((t) => t.id === activeId) ?? workbenchTabs[0];
 
     return (
-        <section className="relative flex flex-col justify-end overflow-hidden px-4 pb-6 pt-24 md:px-6 md:pt-28">
-            <div className="mx-auto w-full max-w-6xl">
-                {/* Meta row */}
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 1, delay: 0.2 }}
-                    className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4 font-mono text-xs uppercase tracking-[0.16em] text-muted md:mb-10"
-                >
-                    <span>
-                        <span className="text-accent">package</span> com.ramjeeprasad;
-                    </span>
-                    <span className="hidden sm:inline">Backend Engineer — Java &amp; Spring</span>
-                    <span className="tabular-nums">
-                        Jamshedpur, IN · {time ?? "--:--:--"} IST
-                    </span>
-                </motion.div>
+        <section className="relative bg-background px-5 pb-12 pt-10 md:px-8 md:pb-16 md:pt-14">
+            <div className="mx-auto max-w-6xl">
+                <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-10">
+                    {/* Left column: plain-spoken copy */}
+                    <div className="lg:col-span-5 lg:pt-4">
+                        <div className="hero-enter inline-flex items-center gap-2 rounded-full border border-line bg-surface-card px-3.5 py-1.5 font-mono text-xs text-muted">
+                            <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+                            <span>Open to backend roles · Jamshedpur, IN</span>
+                        </div>
 
-                <div className="grid items-end gap-12 lg:grid-cols-12 lg:gap-8">
-                    {/* Copy */}
-                    <div className="lg:col-span-8">
-                        <h1 className="font-serif text-[3.1rem] leading-[0.98] tracking-[-0.02em] text-foreground sm:text-7xl lg:text-[5.4rem] xl:text-[6rem]">
-                            <span className="sr-only">Ramjee Prasad — Backend Developer. </span>
-                            <MaskLine animateOnMount delay={0.25}>I build the backend</MaskLine>
-                            <MaskLine animateOnMount delay={0.35}>
-                                you&rsquo;ll <span className="serif-italic text-accent">never</span> have
-                            </MaskLine>
-                            <MaskLine animateOnMount delay={0.45}>
-                                to think about<span className="text-accent">.</span>
-                            </MaskLine>
+                        <h1 className="mt-6 text-[2.5rem] font-medium leading-[1.04] tracking-[-0.04em] text-foreground sm:text-[3.25rem] lg:text-[3.5rem]">
+                            <MaskLine animateOnMount delay={0.04}>Java &amp; Spring Boot</MaskLine>
+                            <MaskLine animateOnMount delay={0.12}>backend engineering.</MaskLine>
                         </h1>
 
-                        <motion.p
-                            initial={{ opacity: 0, y: 16 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.9, delay: 0.75, ease: EASE }}
-                            className="mt-8 max-w-xl text-base leading-relaxed text-muted md:text-lg"
-                        >
-                            Hi, I&rsquo;m <span className="text-foreground">Ramjee Prasad</span> — a CS undergrad who spends most
-                            days inside Spring Boot, WebFlux and Kafka. I care about clean domain models, honest APIs, and
-                            services that degrade gracefully instead of falling over.
-                        </motion.p>
+                        <p className="hero-enter hero-enter-2 mt-5 max-w-[46ch] text-base leading-[1.6] text-body md:text-[17px]">
+                            I&rsquo;m Ramjee Prasad, a Computer Science undergraduate building modular Spring Boot services,
+                            non-blocking WebFlux APIs, Kafka event flows, and containerized local stacks.
+                        </p>
 
-                        <motion.div
-                            initial={{ opacity: 0, y: 16 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.9, delay: 0.9, ease: EASE }}
-                            className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4"
-                        >
+                        {/* Max two actions */}
+                        <div className="hero-enter hero-enter-3 mt-7 flex flex-wrap items-center gap-3">
                             <a
                                 href="#projects"
-                                className="group inline-flex items-center gap-3 rounded-full bg-foreground py-2 pl-6 pr-2 text-sm font-semibold text-background transition-colors duration-300 hover:bg-accent"
+                                className="btn-step inline-flex h-11 items-center gap-2 rounded-[8px] bg-foreground px-5 text-[15px] font-medium text-background hover:bg-accent"
                             >
-                                See selected work
-                                <span className="grid h-9 w-9 place-items-center rounded-full bg-background text-foreground transition-transform duration-500 group-hover:rotate-[-45deg]">
-                                    <ArrowDownRight size={16} />
-                                </span>
+                                <span>View projects</span>
+                                <ArrowDownRight size={16} aria-hidden="true" />
                             </a>
-                            <Link href="/resume" className="link-underline inline-flex items-center gap-1.5 text-sm text-foreground">
-                                Read the résumé <ArrowUpRight size={14} />
+                            <Link
+                                href="/resume"
+                                className="btn-step inline-flex h-11 items-center gap-2 rounded-[8px] border border-line-strong bg-surface-card px-5 text-[15px] font-medium text-foreground hover:border-foreground"
+                            >
+                                <span>Open résumé</span>
+                                <ArrowUpRight size={15} aria-hidden="true" />
                             </Link>
-                            <div className="flex items-center gap-2">
-                                <a
-                                    href="https://github.com/ubinox-pi"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label="GitHub profile"
-                                    className="grid h-10 w-10 place-items-center rounded-full border border-line-strong text-muted transition-colors duration-300 hover:border-foreground hover:text-foreground"
-                                >
-                                    <Github size={16} />
-                                </a>
-                                <a
-                                    href="https://www.linkedin.com/in/ramjee-prasad-6b26b4349"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    aria-label="LinkedIn profile"
-                                    className="grid h-10 w-10 place-items-center rounded-full border border-line-strong text-muted transition-colors duration-300 hover:border-foreground hover:text-foreground"
-                                >
-                                    <Linkedin size={16} />
-                                </a>
+                        </div>
+
+                        {/* One factual metadata strip */}
+                        <dl className="hero-enter hero-enter-3 mt-8 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-6 sm:grid-cols-3 lg:grid-cols-2">
+                            <div>
+                                <dt className="font-mono text-xs text-muted">Degree</dt>
+                                <dd className="mt-1 text-sm font-medium text-foreground">
+                                    B.Tech CSE · 2023–2027
+                                </dd>
                             </div>
-                        </motion.div>
+                            <div>
+                                <dt className="font-mono text-xs text-muted">CGPA</dt>
+                                <dd className="mt-1 font-mono text-sm font-medium text-foreground">
+                                    7.51 / 10.0
+                                </dd>
+                            </div>
+                            <div>
+                                <dt className="font-mono text-xs text-muted">Certificates</dt>
+                                <dd className="mt-1 text-sm font-medium text-foreground">
+                                    2 Udemy · 3 NPTEL Elite
+                                </dd>
+                            </div>
+                            <div>
+                                <dt className="font-mono text-xs text-muted">Profiles</dt>
+                                <dd className="mt-1 flex items-center gap-3 text-sm font-medium text-foreground">
+                                    <a
+                                        href="https://github.com/ubinox-pi"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1 hover:text-accent"
+                                        aria-label="GitHub profile"
+                                    >
+                                        <Github size={15} aria-hidden="true" />
+                                        <span>GitHub</span>
+                                    </a>
+                                    <a
+                                        href="https://www.linkedin.com/in/ramjee-prasad-6b26b4349"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1 hover:text-accent"
+                                        aria-label="LinkedIn profile"
+                                    >
+                                        <Linkedin size={15} aria-hidden="true" />
+                                        <span>LinkedIn</span>
+                                    </a>
+                                </dd>
+                            </div>
+                        </dl>
                     </div>
 
-                    {/* Portrait */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 40 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 1.2, delay: 0.5, ease: EASE }}
-                        className="lg:col-span-4"
+                    {/* Right column: Dark Architecture Workbench */}
+                    <div
+                        data-tone="dark"
+                        className="hero-enter hero-enter-2 overflow-hidden rounded-[12px] border border-dark-line bg-dark-bg text-dark-fg lg:col-span-7"
                     >
-                        <PortraitCard />
-                    </motion.div>
-                </div>
+                        {/* Window Header + Tabs */}
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-dark-line bg-dark-surface px-4 py-3">
+                            <div
+                                role="tablist"
+                                aria-label="Featured system architectures"
+                                className="flex flex-wrap items-center gap-1"
+                            >
+                                {workbenchTabs.map((tab) => {
+                                    const isActive = tab.id === activeId;
+                                    return (
+                                        <button
+                                            key={tab.id}
+                                            role="tab"
+                                            type="button"
+                                            id={`wb-tab-${tab.id}`}
+                                            aria-selected={isActive}
+                                            aria-controls={`wb-panel-${tab.id}`}
+                                            onClick={() => setActiveId(tab.id)}
+                                            className={`relative rounded-[6px] px-3 py-1.5 font-mono text-xs font-medium transition-colors ${
+                                                isActive
+                                                    ? "text-dark-fg"
+                                                    : "text-dark-muted hover:text-dark-fg"
+                                            }`}
+                                        >
+                                            {isActive && (
+                                                <motion.span
+                                                    layoutId="hero-wb-tab"
+                                                    className="absolute inset-0 rounded-[6px] bg-dark-surface-2 ring-1 ring-inset ring-dark-line-strong"
+                                                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                                                />
+                                            )}
+                                            <span className="relative z-10">{tab.label}</span>
+                                        </button>
+                                    );
+                                })}
+                            </div>
 
-                {/* Stats */}
-                <motion.dl
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 1, delay: 1.1 }}
-                    className="mt-12 grid grid-cols-2 border-t border-line md:mt-14 md:grid-cols-4"
-                >
-                    {stats.map((s, i) => (
-                        <div
-                            key={s.label}
-                            className={`py-5 pr-4 ${i % 2 === 1 ? "pl-4 md:pl-6" : ""} ${i > 1 ? "border-t border-line md:border-t-0" : ""} ${
-                                i > 0 ? "md:border-l md:border-line md:pl-6" : ""
-                            }`}
-                        >
-                            <dt className="sr-only">{s.label}</dt>
-                            <dd className="font-serif text-4xl text-foreground md:text-5xl">{s.value}</dd>
-                            <dd className="mt-1 font-mono text-xs uppercase tracking-[0.14em] text-muted">{s.label}</dd>
+                            <button
+                                type="button"
+                                onClick={() => setPaused((p) => !p)}
+                                aria-label={paused ? "Play diagram flow" : "Pause diagram flow"}
+                                aria-pressed={paused}
+                                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-dark-line bg-dark-surface-2 text-dark-muted transition-colors hover:border-dark-line-strong hover:text-dark-fg"
+                            >
+                                {paused ? <Play size={13} /> : <Pause size={13} />}
+                            </button>
                         </div>
-                    ))}
-                </motion.dl>
+
+                        {/* Diagram Stage with smooth tab transition */}
+                        <div className="p-4 md:p-5">
+                            <AnimatePresence mode="wait">
+                                <motion.div
+                                    key={active.id}
+                                    role="tabpanel"
+                                    id={`wb-panel-${active.id}`}
+                                    aria-labelledby={`wb-tab-${active.id}`}
+                                    initial={{ opacity: 0, y: 8 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: -6 }}
+                                    transition={{ duration: 0.24, ease: EASE }}
+                                >
+                                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                                        <span className="text-dark-muted">{active.stack}</span>
+                                        <span className="rounded-full border border-dark-line bg-dark-surface px-2.5 py-0.5 text-dark-fg">
+                                            {active.status}
+                                        </span>
+                                    </div>
+
+                                    <ArchitectureDiagram id={active.id} paused={paused} />
+
+                                    <div className="mt-4 flex flex-col gap-3 border-t border-dark-line pt-4 sm:flex-row sm:items-center sm:justify-between">
+                                        <p className="max-w-[52ch] text-sm leading-[1.55] text-dark-muted">
+                                            {active.note}
+                                        </p>
+                                        <a
+                                            href={active.repoUrl}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="link-draw inline-flex shrink-0 items-center gap-1 font-mono text-xs font-medium text-dark-accent"
+                                        >
+                                            <span>View source</span>
+                                            <ArrowUpRight size={13} aria-hidden="true" />
+                                        </a>
+                                    </div>
+                                </motion.div>
+                            </AnimatePresence>
+                        </div>
+                    </div>
+                </div>
             </div>
-
-            {/* Marquee */}
-            <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 1, delay: 1.3 }}
-                className="marquee-mask relative -mx-4 mt-4 overflow-hidden border-y border-line py-5 md:-mx-6"
-                aria-hidden="true"
-            >
-                <div className="animate-marquee flex w-max">
-                    {[0, 1].map((dup) => (
-                        <div key={dup} className="flex shrink-0 items-center">
-                            {stack.map((tech) => (
-                                <span key={`${dup}-${tech}`} className="flex items-center">
-                                    <span className="px-6 font-serif text-2xl italic text-muted md:text-3xl">{tech}</span>
-                                    <span className="text-accent">✦</span>
-                                </span>
-                            ))}
-                        </div>
-                    ))}
-                </div>
-            </motion.div>
         </section>
     );
 }
