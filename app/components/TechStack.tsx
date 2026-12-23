@@ -10,25 +10,28 @@ interface TechItem {
     version: string;
     icon: string;
     description?: string;
+    invertOnDark?: boolean;
 }
 
 const categories: Record<string, TechItem[]> = {
     Languages: [
         { name: "Java", version: "21 / 25", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg", description: "Virtual threads, records, pattern matching" },
-        { name: "Reactive Java", version: "Project Reactor", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-plain-wordmark.svg", description: "Mono, Flux, backpressure streams" },
         { name: "C++", version: "20", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg", description: "Data structures & low-level memory" },
         { name: "Python", version: "3.12", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg", description: "Automation & scripting pipelines" },
-        { name: "Android", version: "Modern SDK", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg", description: "Native mobile client development" },
     ],
     Frameworks: [
-        { name: "Spring Boot", version: "3.4 / 4.x", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg", description: "Microservices & enterprise REST APIs" },
+        { name: "Spring Boot", version: "3.4 / 4.x", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg", description: "Microservices & REST APIs" },
         { name: "Spring WebFlux", version: "6.x", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original-wordmark.svg", description: "Non-blocking reactive Netty runtime" },
+        { name: "Reactive Java", version: "Project Reactor", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-plain-wordmark.svg", description: "Mono, Flux, backpressure streams" },
         { name: "Spring Security", version: "6.x", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg", description: "JWT, OAuth2, RBAC filter chains" },
         { name: "GraphQL", version: "Java Engine", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg", description: "Schema-driven flexible API querying" },
         { name: "Vaadin", version: "24", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vaadin/vaadin-original.svg", description: "Full-stack Java web applications" },
         { name: "Hibernate / JPA", version: "6.x", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/hibernate/hibernate-original.svg", description: "ORM, 2nd-level caching, criteria queries" },
         { name: "Spring Cloud", version: "2024.x", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg", description: "Gateway routing, Eureka & distributed config" },
         { name: "Spring AI", version: "2.0", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original-wordmark.svg", description: "LLM orchestration & agentic streaming" },
+    ],
+    Mobile: [
+        { name: "Android", version: "Modern SDK", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg", description: "Native mobile client development" },
     ],
     Databases: [
         { name: "PostgreSQL", version: "16", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg", description: "ACID transactions, indexing, partitioning" },
@@ -49,11 +52,11 @@ const categories: Record<string, TechItem[]> = {
         { name: "Kubernetes", version: "1.30", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg", description: "Pod orchestration, manifests & ingress" },
         { name: "Jenkins", version: "2.440", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jenkins/jenkins-original.svg", description: "Automated CI/CD build & test pipelines" },
         { name: "Google Cloud", version: "GCP", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg", description: "Cloud computing & managed clusters" },
-        { name: "AWS", version: "Cloud", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg", description: "EC2, S3, RDS cloud infrastructure" },
-        { name: "Ubuntu", version: "22.04 LTS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ubuntu/ubuntu-plain.svg", description: "Debian-based server environment & systemd" },
+        { name: "AWS", version: "Cloud", icon: "/icons/aws.svg", description: "EC2, S3, RDS cloud infrastructure" },
+        { name: "Ubuntu", version: "22.04 LTS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ubuntu/ubuntu-original.svg", description: "Debian-based server environment & systemd" },
     ],
     "Messaging & Tools": [
-        { name: "Apache Kafka", version: "3.7", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apachekafka/apachekafka-original.svg", description: "Event streaming, consumer groups, partitions" },
+        { name: "Apache Kafka", version: "3.7", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apachekafka/apachekafka-original.svg", description: "Event streaming, consumer groups, partitions", invertOnDark: true },
         { name: "RabbitMQ", version: "3.13", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rabbitmq/rabbitmq-original.svg", description: "AMQP message brokering & dead-lettering" },
         { name: "Git", version: "2.44", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg", description: "Branching workflows, interactive rebasing" },
         { name: "Maven", version: "3.9", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/maven/maven-original.svg", description: "Multi-module builds & dependency trees" },
@@ -69,7 +72,7 @@ export default function TechStack() {
     const [activeTab, setActiveTab] = useState("Languages");
 
     return (
-        <section id="skills" className="relative px-4 py-28 md:px-6 md:py-36">
+        <section id="skills" className="relative px-4 py-16 md:px-6 md:py-24">
             <div className="mx-auto max-w-6xl">
                 <SectionHeading
                     index="02"
@@ -78,19 +81,19 @@ export default function TechStack() {
                         "Tools I reach for",
                         <span key="l2" className="serif-italic text-muted">every single day.</span>,
                     ]}
-                    intro="Production-grade Java ecosystem, reactive runtimes, distributed persistence, security and cloud infrastructure."
+                    intro="Core Java and Spring stack, reactive libraries, databases, security tooling, and container/cloud infrastructure used across my projects."
                 />
 
                 {/* Category tabs */}
                 <Reveal>
-                    <div className="mb-10 flex flex-wrap gap-2 border-b border-line pb-4">
+                    <div className="mb-8 flex flex-wrap gap-2 border-b border-line pb-4">
                         {catKeys.map((cat) => {
                             const isActive = activeTab === cat;
                             return (
                                 <button
                                     key={cat}
                                     onClick={() => setActiveTab(cat)}
-                                    className={`relative rounded-full px-4 py-2 font-mono text-xs tracking-wide transition-colors duration-300 ${
+                                    className={`relative rounded-full px-4 py-2 font-mono text-sm tracking-wide transition-colors duration-300 ${
                                         isActive
                                             ? "text-foreground"
                                             : "text-muted hover:text-foreground"
@@ -128,22 +131,22 @@ export default function TechStack() {
                                         alt={skill.name}
                                         width={28}
                                         height={28}
-                                        className="max-h-7 max-w-7 object-contain transition-transform duration-500 group-hover:scale-110"
+                                        className={`max-h-7 max-w-7 object-contain transition-transform duration-500 group-hover:scale-110 ${skill.invertOnDark ? "invert brightness-90" : ""}`}
                                         loading="lazy"
                                     />
                                 </div>
                                 <div className="min-w-0 flex-1">
                                     <div className="flex items-baseline gap-2">
-                                        <span className="text-sm font-medium text-foreground transition-colors duration-300 group-hover:text-accent">
+                                        <span className="text-[15px] font-medium text-foreground transition-colors duration-300 group-hover:text-accent">
                                             {skill.name}
                                         </span>
                                         <span className="leader" />
-                                        <span className="shrink-0 font-mono text-[10px] text-subtle">
+                                        <span className="shrink-0 font-mono text-xs text-muted">
                                             {skill.version}
                                         </span>
                                     </div>
                                     {skill.description && (
-                                        <p className="mt-1.5 text-xs leading-relaxed text-muted line-clamp-2">
+                                        <p className="mt-1.5 text-sm leading-relaxed text-muted">
                                             {skill.description}
                                         </p>
                                     )}

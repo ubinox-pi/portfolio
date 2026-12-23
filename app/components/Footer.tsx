@@ -15,11 +15,11 @@ const navLinks = [
 ];
 
 const articles = [
-    { label: "Résumé (ATS PDF)", href: "/resume" },
+    { label: "Résumé", href: "/resume" },
     { label: "Project Reactor & Flux", href: "/blog/mono-flux-reactive-java" },
     { label: "Git & GitHub Mastery", href: "/blog/git-github-guide" },
     { label: "Maven vs Gradle", href: "/blog/maven-gradle-guide" },
-    { label: "Docker Production Guide", href: "/blog/docker-commands" },
+    { label: "Docker Cheat Sheet", href: "/blog/docker-commands" },
     { label: "Spring Boot REST", href: "/blog/spring-boot-rest-api" },
 ];
 
@@ -33,12 +33,12 @@ const socials = [
 
 export default function Footer() {
     return (
-        <footer className="border-t border-line bg-surface/40 px-4 py-16 md:px-6">
+        <footer className="border-t border-line bg-surface/40 px-4 py-12 md:px-6">
             <div className="mx-auto max-w-6xl">
                 {/* Top section — big serif CTA */}
-                <div className="mb-16 flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
+                <div className="mb-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
                     <div>
-                        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">
+                        <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">
                             Let&rsquo;s work together
                         </p>
                         <h2 className="mt-3 font-serif text-4xl text-foreground md:text-5xl">
@@ -56,9 +56,9 @@ export default function Footer() {
                 </div>
 
                 {/* Link columns */}
-                <div className="mb-14 grid grid-cols-2 gap-8 md:grid-cols-4">
+                <div className="mb-10 grid grid-cols-2 gap-8 md:grid-cols-4">
                     <div>
-                        <h3 className="mb-4 font-mono text-[10px] uppercase tracking-[0.2em] text-subtle">Index</h3>
+                        <h3 className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-muted">Index</h3>
                         <ul className="space-y-2.5">
                             {navLinks.map((l) => (
                                 <li key={l.href}>
@@ -70,7 +70,7 @@ export default function Footer() {
                         </ul>
                     </div>
                     <div>
-                        <h3 className="mb-4 font-mono text-[10px] uppercase tracking-[0.2em] text-subtle">Articles</h3>
+                        <h3 className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-muted">Articles</h3>
                         <ul className="space-y-2.5">
                             {articles.map((l) => (
                                 <li key={l.href}>
@@ -82,7 +82,7 @@ export default function Footer() {
                         </ul>
                     </div>
                     <div>
-                        <h3 className="mb-4 font-mono text-[10px] uppercase tracking-[0.2em] text-subtle">Connect</h3>
+                        <h3 className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-muted">Connect</h3>
                         <ul className="space-y-2.5">
                             {socials.map((s) => (
                                 <li key={s.href}>
@@ -100,24 +100,23 @@ export default function Footer() {
                         </ul>
                     </div>
                     <div>
-                        <h3 className="mb-4 font-mono text-[10px] uppercase tracking-[0.2em] text-subtle">Philosophy</h3>
+                        <h3 className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-muted">Philosophy</h3>
                         <p className="text-sm leading-relaxed text-muted">
-                            Designing resilient, low-latency Java backend architectures, reactive pipelines, and clean modular
-                            microservices.
+                            Focused on clean Java backend architectures, reactive pipelines, and modular microservices.
                         </p>
-                        <div className="mt-4 flex items-center gap-2 font-mono text-[10px] text-subtle">
+                        <div className="mt-4 flex items-center gap-2 font-mono text-xs text-muted">
                             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                            Next.js 16 · Turbopack · Reactive Core
+                            Next.js 16 · Turbopack
                         </div>
                     </div>
                 </div>
 
                 {/* Bottom bar */}
-                <div className="flex flex-col items-center justify-between gap-4 border-t border-line pt-8 sm:flex-row">
-                    <p className="font-mono text-[11px] text-subtle">
+                <div className="flex flex-col items-center justify-between gap-4 border-t border-line pt-6 sm:flex-row">
+                    <p className="font-mono text-xs text-muted">
                         © {new Date().getFullYear()} Ramjee Prasad. All rights reserved.
                     </p>
-                    <Link href="https://www.ramjeeprasad.online" className="font-mono text-[11px] text-subtle transition-colors hover:text-accent">
+                    <Link href="https://www.ramjeeprasad.online" className="font-mono text-xs text-muted transition-colors hover:text-accent">
                         ramjeeprasad.online
                     </Link>
                 </div>

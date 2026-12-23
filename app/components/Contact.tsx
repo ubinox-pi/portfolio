@@ -7,11 +7,9 @@ import SectionHeading from "./ui/SectionHeading";
 import { Reveal, EASE } from "./ui/Reveal";
 
 export default function Contact() {
-    const [copiedEmail, setCopiedEmail] = useState(false);
-    const [copiedPhone, setCopiedPhone] = useState(false);
-    const [copiedPhone2, setCopiedPhone2] = useState(false);
+    const [copiedValue, setCopiedValue] = useState<string | null>(null);
 
-    const handleCopy = async (text: string, type: "email" | "phone" | "phone2") => {
+    const handleCopy = async (text: string) => {
         try {
             if (navigator.clipboard && window.isSecureContext) {
                 await navigator.clipboard.writeText(text);
@@ -27,26 +25,18 @@ export default function Contact() {
                 document.execCommand("copy");
                 textArea.remove();
             }
-            if (type === "email") {
-                setCopiedEmail(true);
-                setTimeout(() => setCopiedEmail(false), 2000);
-            } else if (type === "phone") {
-                setCopiedPhone(true);
-                setTimeout(() => setCopiedPhone(false), 2000);
-            } else {
-                setCopiedPhone2(true);
-                setTimeout(() => setCopiedPhone2(false), 2000);
-            }
+            setCopiedValue(text);
+            setTimeout(() => setCopiedValue((prev) => (prev === text ? null : prev)), 2000);
         } catch (err) {
             console.error("Failed to copy:", err);
         }
     };
 
     const contactItems = [
-        { label: "Primary Email", value: "ramjeeprasad.dev@gmail.com", type: "email" as const, Icon: Mail, copied: copiedEmail },
-        { label: "Business Email", value: "ramjeeprasad@zohomail.in", type: "email" as const, Icon: Mail, copied: copiedEmail },
-        { label: "Direct Phone", value: "+91 9801112671", type: "phone" as const, Icon: Phone, copied: copiedPhone },
-        { label: "Secondary Phone", value: "+91 8227865178", type: "phone2" as const, Icon: Phone, copied: copiedPhone2 },
+        { label: "Primary Email", value: "ramjeeprasad.dev@gmail.com", Icon: Mail },
+        { label: "Business Email", value: "ramjeeprasad@zohomail.in", Icon: Mail },
+        { label: "Direct Phone", value: "+91 9801112671", Icon: Phone },
+        { label: "Secondary Phone", value: "+91 8227865178", Icon: Phone },
     ];
 
     const socials = [
@@ -58,7 +48,7 @@ export default function Contact() {
     ];
 
     return (
-        <section id="contact" className="relative px-4 py-28 md:px-6 md:py-36">
+        <section id="contact" className="relative px-4 py-16 md:px-6 md:py-24">
             <div className="mx-auto max-w-4xl">
                 <SectionHeading
                     index="07"
@@ -80,32 +70,36 @@ export default function Contact() {
                 {/* Contact cards */}
                 <Reveal>
                     <div className="grid gap-3 sm:grid-cols-2">
-                        {contactItems.map((item) => (
-                            <button
-                                key={item.value}
-                                onClick={() => handleCopy(item.value, item.type)}
-                                className="group flex items-center justify-between rounded-xl border border-line bg-surface/40 px-5 py-4 text-left transition-all duration-300 hover:border-accent/30 hover:bg-surface"
-                            >
-                                <div className="flex items-center gap-3.5 min-w-0">
-                                    <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-surface text-muted transition-colors duration-300 group-hover:border-accent/30 group-hover:text-accent">
-                                        <item.Icon size={18} />
-                                    </div>
-                                    <div className="min-w-0">
-                                        <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-subtle">
-                                            {item.label}
+                        {contactItems.map((item) => {
+                            const isCopied = copiedValue === item.value;
+                            return (
+                                <button
+                                    key={item.value}
+                                    type="button"
+                                    onClick={() => handleCopy(item.value)}
+                                    className="group flex items-center justify-between rounded-xl border border-line bg-surface/40 px-5 py-4 text-left transition-all duration-300 hover:border-accent/30 hover:bg-surface"
+                                >
+                                    <div className="flex min-w-0 items-center gap-3.5">
+                                        <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-surface text-muted transition-colors duration-300 group-hover:border-accent/30 group-hover:text-accent">
+                                            <item.Icon size={18} />
                                         </div>
-                                        <div className="truncate font-mono text-sm text-foreground">{item.value}</div>
+                                        <div className="min-w-0">
+                                            <div className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
+                                                {item.label}
+                                            </div>
+                                            <div className="truncate font-mono text-sm text-foreground">{item.value}</div>
+                                        </div>
                                     </div>
-                                </div>
-                                <div className="shrink-0 text-subtle transition-colors duration-300 group-hover:text-accent">
-                                    {item.copied ? (
-                                        <Check size={16} className="text-emerald-400" />
-                                    ) : (
-                                        <Copy size={16} />
-                                    )}
-                                </div>
-                            </button>
-                        ))}
+                                    <div className="shrink-0 text-muted transition-colors duration-300 group-hover:text-accent">
+                                        {isCopied ? (
+                                            <Check size={16} className="text-emerald-400" />
+                                        ) : (
+                                            <Copy size={16} />
+                                        )}
+                                    </div>
+                                </button>
+                            );
+                        })}
                     </div>
                 </Reveal>
 
@@ -126,8 +120,8 @@ export default function Contact() {
 
                 {/* Socials & Location */}
                 <Reveal delay={0.15}>
-                    <div className="mt-14 flex flex-wrap items-center justify-center gap-2 border-t border-line pt-8">
-                        <span className="flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 font-mono text-[11px] text-subtle">
+                    <div className="mt-10 flex flex-wrap items-center justify-center gap-2 border-t border-line pt-8">
+                        <span className="flex items-center gap-1.5 rounded-full border border-line px-3.5 py-1.5 font-mono text-xs text-muted">
                             <MapPin size={12} className="text-accent" />
                             Jamshedpur, India
                         </span>
@@ -137,7 +131,7 @@ export default function Contact() {
                                 href={s.href}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 font-mono text-[11px] text-subtle transition-colors duration-300 hover:border-accent/30 hover:text-foreground"
+                                className="flex items-center gap-1.5 rounded-full border border-line px-3.5 py-1.5 font-mono text-xs text-muted transition-colors duration-300 hover:border-accent/30 hover:text-foreground"
                             >
                                 {s.Icon && <s.Icon size={12} />}
                                 {s.name}
@@ -149,7 +143,7 @@ export default function Contact() {
 
             {/* Toast */}
             <AnimatePresence>
-                {(copiedEmail || copiedPhone || copiedPhone2) && (
+                {copiedValue && (
                     <motion.div
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}

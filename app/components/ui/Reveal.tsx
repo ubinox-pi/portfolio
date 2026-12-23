@@ -18,8 +18,8 @@ export function Reveal({ children, delay = 0, y = 28, className }: RevealProps) 
         <motion.div
             initial={{ opacity: 0, y, filter: "blur(6px)" }}
             whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.9, delay, ease: EASE }}
+            viewport={{ once: true, amount: "some" }}
+            transition={{ duration: 0.8, delay, ease: EASE }}
             className={className}
         >
             {children}
@@ -39,19 +39,24 @@ export function MaskLine({
     className?: string;
     animateOnMount?: boolean;
 }) {
-    const animation = { y: "0%" };
     return (
-        <span className={`block overflow-hidden pb-[0.08em] -mb-[0.08em] ${className ?? ""}`}>
+        <motion.span
+            className={`block overflow-hidden pb-[0.08em] -mb-[0.08em] ${className ?? ""}`}
+            initial="hidden"
+            {...(animateOnMount
+                ? { animate: "visible" }
+                : { whileInView: "visible", viewport: { once: true, amount: "some" } })}
+        >
             <motion.span
                 className="block will-change-transform"
-                initial={{ y: "110%" }}
-                {...(animateOnMount
-                    ? { animate: animation }
-                    : { whileInView: animation, viewport: { once: true, margin: "-60px" } })}
-                transition={{ duration: 1.05, delay, ease: EASE }}
+                variants={{
+                    hidden: { y: "110%" },
+                    visible: { y: "0%" },
+                }}
+                transition={{ duration: 0.95, delay, ease: EASE }}
             >
                 {children}
             </motion.span>
-        </span>
+        </motion.span>
     );
 }

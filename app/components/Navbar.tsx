@@ -81,7 +81,7 @@ export default function Navbar() {
                         </span>
                         <span className="hidden flex-col leading-tight sm:flex">
                             <span className="text-sm font-semibold tracking-tight text-foreground">Ramjee Prasad</span>
-                            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-subtle">Backend · Java</span>
+                            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">Backend · Java</span>
                         </span>
                     </Link>
 
@@ -93,7 +93,7 @@ export default function Navbar() {
                                 <li key={item.id} className="relative">
                                     <a
                                         href={`/#${item.id}`}
-                                        className={`relative z-10 block px-3.5 py-2 text-[13px] transition-colors duration-300 ${
+                                        className={`relative z-10 block px-3.5 py-2 text-sm transition-colors duration-300 ${
                                             isActive ? "text-foreground" : "text-muted hover:text-foreground"
                                         }`}
                                     >
@@ -182,7 +182,7 @@ export default function Navbar() {
                             >
                                 View Résumé <ArrowUpRight size={15} />
                             </Link>
-                            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-subtle">Jamshedpur, IN</span>
+                            <span className="font-mono text-xs uppercase tracking-[0.18em] text-muted">Jamshedpur, IN</span>
                         </motion.div>
                     </motion.div>
                 )}

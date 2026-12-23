@@ -20,7 +20,7 @@ const blogPosts: BlogPost[] = [
         slug: "mono-flux-reactive-java",
         title: "Mastering Mono & Flux in Reactive Java",
         description:
-            "Deep dive into reactive programming with Project Reactor. Publisher-Subscriber model, backpressure mechanisms, and building real-world reactive pipelines.",
+            "Guide to reactive programming with Project Reactor: Publisher-Subscriber patterns, backpressure mechanisms, and practical Mono and Flux pipelines.",
         date: "February 16, 2026",
         readTime: "18 min read",
         category: "Reactive Systems",
@@ -28,9 +28,9 @@ const blogPosts: BlogPost[] = [
     },
     {
         slug: "git-github-guide",
-        title: "Git & GitHub Mastery for Backend Engineers",
+        title: "Git & GitHub Mastery",
         description:
-            "Production guide to version control. Branching topologies, interactive rebasing, merge strategies, atomic commits, and enterprise pull request workflows.",
+            "Guide to version control covering Git commands, branching workflows, merge vs rebase, atomic commits, and pull request reviews.",
         date: "December 15, 2025",
         readTime: "20 min read",
         category: "DevOps & Workflows",
@@ -38,9 +38,9 @@ const blogPosts: BlogPost[] = [
     },
     {
         slug: "maven-gradle-guide",
-        title: "Java Build Mastery: Maven vs Gradle Internals",
+        title: "Java Build Mastery: Maven & Gradle",
         description:
-            "Complete guide to Java build systems. Dependency resolution trees, plugin lifecycles, daemon performance, and multi-module project configuration.",
+            "Reference on Java build tools covering dependency management, plugin lifecycles, commands, and multi-module project configuration.",
         date: "December 10, 2025",
         readTime: "25 min read",
         category: "Build Tooling",
@@ -48,9 +48,9 @@ const blogPosts: BlogPost[] = [
     },
     {
         slug: "docker-commands",
-        title: "Docker Production Reference & Optimization",
+        title: "Docker Commands Cheat Sheet",
         description:
-            "Essential Docker patterns for backend services: multi-stage builds, non-root users, volume persistence, internal networking, and Docker Compose orchestration.",
+            "Reference for Docker containers, images, volumes, networks, and Docker Compose commands used in local backend development.",
         date: "December 5, 2025",
         readTime: "10 min read",
         category: "Containers",
@@ -68,9 +68,9 @@ const blogPosts: BlogPost[] = [
     },
     {
         slug: "spring-boot-rest-api",
-        title: "Building Production-Ready REST APIs with Spring Boot",
+        title: "Building REST APIs with Spring Boot",
         description:
-            "Comprehensive blueprint for enterprise Spring Boot APIs: controller design, validation annotations, global exception handlers, and DTO mapping patterns.",
+            "Walkthrough of Spring Boot REST API fundamentals: controller design, service layers, validation annotations, exception handling, and DTO mapping.",
         date: "November 12, 2025",
         readTime: "12 min read",
         category: "API Architecture",
@@ -80,7 +80,7 @@ const blogPosts: BlogPost[] = [
 
 export default function Blog() {
     return (
-        <section id="blog" className="relative px-4 py-28 md:px-6 md:py-36">
+        <section id="blog" className="relative px-4 py-16 md:px-6 md:py-24">
             <div className="mx-auto max-w-6xl">
                 <SectionHeading
                     index="06"
@@ -106,15 +106,15 @@ export default function Blog() {
                         <Reveal key={post.slug} delay={i * 0.06} y={16}>
                             <Link
                                 href={`/blog/${post.slug}`}
-                                className="group grid gap-3 border-b border-line py-7 transition-colors duration-500 hover:bg-surface/40 md:grid-cols-12 md:items-baseline md:gap-6 md:py-8"
+                                className="group grid gap-3 border-b border-line py-5 transition-colors duration-500 hover:bg-surface/40 md:grid-cols-12 md:items-baseline md:gap-6 md:py-6"
                             >
                                 {/* Meta */}
-                                <div className="flex items-center gap-4 md:col-span-3">
-                                    <span className="rounded-full border border-line px-2.5 py-0.5 font-mono text-[10px] text-subtle">
+                                <div className="flex flex-wrap items-center gap-3 md:col-span-3">
+                                    <span className="rounded-full border border-line px-2.5 py-0.5 font-mono text-xs text-muted">
                                         {post.category}
                                     </span>
-                                    <span className="flex items-center gap-1 font-mono text-[10px] text-subtle">
-                                        <Clock size={10} />
+                                    <span className="flex items-center gap-1 font-mono text-xs text-muted">
+                                        <Clock size={12} />
                                         {post.readTime}
                                     </span>
                                 </div>
@@ -124,20 +124,20 @@ export default function Blog() {
                                     <h3 className="text-lg font-medium text-foreground transition-colors duration-300 group-hover:text-accent">
                                         {post.title}
                                     </h3>
-                                    <p className="mt-1.5 text-sm leading-relaxed text-muted line-clamp-2">
+                                    <p className="mt-1.5 text-[15px] leading-relaxed text-muted">
                                         {post.description}
                                     </p>
                                 </div>
 
                                 {/* Date + Arrow */}
                                 <div className="flex items-center justify-between md:col-span-2 md:flex-col md:items-end md:gap-2">
-                                    <span className="flex items-center gap-1.5 font-mono text-[10px] text-subtle">
-                                        <Calendar size={10} />
+                                    <span className="flex items-center gap-1.5 font-mono text-xs text-muted">
+                                        <Calendar size={12} />
                                         {post.date.split(",")[0]}
                                     </span>
                                     <ArrowRight
-                                        size={14}
-                                        className="text-subtle transition-all duration-300 group-hover:translate-x-1 group-hover:text-accent"
+                                        size={15}
+                                        className="text-muted transition-all duration-300 group-hover:translate-x-1 group-hover:text-accent"
                                     />
                                 </div>
                             </Link>

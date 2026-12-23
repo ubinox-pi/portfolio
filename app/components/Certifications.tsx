@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ExternalLink } from "lucide-react";
@@ -25,7 +25,7 @@ const certificates: Certificate[] = [
         issuer: "Udemy",
         instructor: "Vinoth Selvaraj",
         date: "May 2026",
-        badge: "Udemy Verified",
+        badge: "Udemy Course",
         image: "/Spring_WebFlux_Masterclass_High-Performance_Reactive_APIs_Ramjee.jpg",
         skills: ["Spring WebFlux", "Reactive Programming", "Project Reactor", "Netty", "SSE & Streaming"],
     },
@@ -35,7 +35,7 @@ const certificates: Certificate[] = [
         issuer: "Udemy",
         instructor: "Vinoth Selvaraj",
         date: "Jan 2026",
-        badge: "Udemy Verified",
+        badge: "Udemy Course",
         image: "/Mastering_Java_Reactive_Programming_Ramjee.jpg",
         skills: ["Project Reactor", "Mono & Flux", "Backpressure", "Schedulers", "Functional Streams"],
     },
@@ -73,27 +73,85 @@ const certificates: Certificate[] = [
 
 export default function Certifications() {
     const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
+    const triggerRef = useRef<HTMLButtonElement | null>(null);
+    const dialogRef = useRef<HTMLDivElement | null>(null);
+    const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+    const wasOpenRef = useRef(false);
+
+    useEffect(() => {
+        if (!selectedCert) {
+            if (wasOpenRef.current) {
+                wasOpenRef.current = false;
+                requestAnimationFrame(() => {
+                    triggerRef.current?.focus();
+                });
+            }
+            return;
+        }
+
+        wasOpenRef.current = true;
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+
+        const focusFrame = requestAnimationFrame(() => {
+            closeBtnRef.current?.focus();
+        });
+
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") {
+                event.preventDefault();
+                setSelectedCert(null);
+                return;
+            }
+            if (event.key === "Tab" && dialogRef.current) {
+                const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
+                    'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+                );
+                if (focusables.length === 0) return;
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+                if (event.shiftKey && document.activeElement === first) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            }
+        };
+
+        document.addEventListener("keydown", handleKeyDown);
+        return () => {
+            cancelAnimationFrame(focusFrame);
+            document.body.style.overflow = previousOverflow;
+            document.removeEventListener("keydown", handleKeyDown);
+        };
+    }, [selectedCert]);
 
     return (
-        <section id="certifications" className="relative px-4 py-28 md:px-6 md:py-36">
+        <section id="certifications" className="relative px-4 py-16 md:px-6 md:py-24">
             <div className="mx-auto max-w-6xl">
                 <SectionHeading
                     index="05"
                     label="Credentials"
                     title={[
-                        "Verified knowledge,",
-                        <span key="l2" className="serif-italic text-muted">not just GitHub stars.</span>,
+                        "Courses & exams",
+                        <span key="l2" className="serif-italic text-muted">I&rsquo;ve completed.</span>,
                     ]}
-                    intro="Industry-verified mastery in reactive microservices from Udemy alongside Ministry of Education (NPTEL) Elite credentials in databases, networking and Java."
+                    intro="Two Udemy course completion certificates in reactive Java and Spring WebFlux, alongside three NPTEL Elite exam certificates in Java, DBMS, and computer networks."
                 />
 
                 {/* Cards Grid */}
                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {certificates.map((cert, index) => (
-                        <Reveal key={cert.id} delay={index * 0.07} y={20}>
+                        <Reveal key={cert.id} delay={index * 0.06} y={18}>
                             <button
-                                onClick={() => setSelectedCert(cert)}
-                                className="group flex w-full flex-col overflow-hidden rounded-2xl border border-line bg-surface/40 text-left transition-all duration-500 hover:border-accent/30 hover:shadow-[0_20px_60px_-20px_rgba(242,134,46,0.12)]"
+                                type="button"
+                                onClick={(e) => {
+                                    triggerRef.current = e.currentTarget;
+                                    setSelectedCert(cert);
+                                }}
+                                className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-line bg-surface/40 text-left transition-all duration-500 hover:border-accent/30 hover:shadow-[0_20px_60px_-20px_rgba(242,134,46,0.12)]"
                             >
                                 {/* Image */}
                                 <div className="relative aspect-[16/11] w-full overflow-hidden bg-surface-2">
@@ -105,24 +163,24 @@ export default function Certifications() {
                                         className="object-cover object-top opacity-90 transition-all duration-500 group-hover:scale-105 group-hover:opacity-100"
                                     />
                                     {/* Badge */}
-                                    <span className="absolute left-3 top-3 rounded-full border border-line-strong bg-background/80 px-2.5 py-1 font-mono text-[10px] font-medium text-foreground backdrop-blur-md">
+                                    <span className="absolute left-3 top-3 rounded-full border border-line-strong bg-background/85 px-2.5 py-1 font-mono text-xs font-medium text-foreground backdrop-blur-md">
                                         {cert.badge}
                                     </span>
                                     {/* Hover overlay */}
                                     <div className="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100">
                                         <span className="rounded-full bg-foreground px-4 py-2 text-xs font-semibold text-background">
-                                            View credential
+                                            View certificate
                                         </span>
                                     </div>
                                 </div>
 
                                 {/* Content */}
                                 <div className="flex flex-1 flex-col p-5">
-                                    <div className="mb-2 flex items-center justify-between">
-                                        <span className="text-xs font-medium text-muted">{cert.issuer}</span>
-                                        <span className="font-mono text-[10px] text-subtle">{cert.date}</span>
+                                    <div className="mb-2 flex items-center justify-between gap-2">
+                                        <span className="text-sm font-medium text-muted">{cert.issuer}</span>
+                                        <span className="font-mono text-xs text-muted">{cert.date}</span>
                                     </div>
-                                    <h3 className="text-[15px] font-medium leading-snug text-foreground transition-colors duration-300 group-hover:text-accent">
+                                    <h3 className="text-base font-medium leading-snug text-foreground transition-colors duration-300 group-hover:text-accent">
                                         {cert.title}
                                     </h3>
                                     {/* Skill pills */}
@@ -130,7 +188,7 @@ export default function Certifications() {
                                         {cert.skills.map((skill) => (
                                             <span
                                                 key={skill}
-                                                className="rounded-full border border-line px-2 py-0.5 font-mono text-[10px] text-subtle transition-colors duration-300 group-hover:border-accent/20 group-hover:text-muted"
+                                                className="rounded-full border border-line px-2.5 py-0.5 font-mono text-xs text-muted transition-colors duration-300 group-hover:border-accent/25 group-hover:text-foreground"
                                             >
                                                 {skill}
                                             </span>
@@ -154,6 +212,10 @@ export default function Certifications() {
                         className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 md:p-8"
                     >
                         <motion.div
+                            ref={dialogRef}
+                            role="dialog"
+                            aria-modal="true"
+                            aria-labelledby="cert-modal-title"
                             initial={{ scale: 0.94, opacity: 0 }}
                             animate={{ scale: 1, opacity: 1 }}
                             exit={{ scale: 0.94, opacity: 0 }}
@@ -162,27 +224,33 @@ export default function Certifications() {
                             className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-line-strong bg-background shadow-2xl"
                         >
                             {/* Header */}
-                            <div className="flex items-center justify-between border-b border-line px-6 py-4">
+                            <div className="flex items-center justify-between gap-4 border-b border-line px-6 py-4">
                                 <div>
-                                    <p className="font-mono text-[11px] text-accent">
+                                    <p className="font-mono text-xs text-accent">
                                         {selectedCert.issuer} — {selectedCert.date}
                                     </p>
-                                    <h3 className="text-lg font-medium text-foreground">{selectedCert.title}</h3>
+                                    <h3 id="cert-modal-title" className="text-lg font-medium text-foreground">
+                                        {selectedCert.title}
+                                    </h3>
                                 </div>
-                                <div className="flex items-center gap-2">
+                                <div className="flex shrink-0 items-center gap-2">
                                     <a
                                         href={selectedCert.image}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition-colors hover:text-foreground"
                                         title="Open full image"
+                                        aria-label="Open full certificate image in new tab"
                                     >
                                         <ExternalLink size={16} />
                                     </a>
                                     <button
+                                        ref={closeBtnRef}
+                                        type="button"
                                         onClick={() => setSelectedCert(null)}
                                         className="grid h-9 w-9 place-items-center rounded-full border border-line text-muted transition-colors hover:text-foreground"
-                                        title="Close"
+                                        title="Close (Escape)"
+                                        aria-label="Close certificate preview"
                                     >
                                         <X size={16} />
                                     </button>
@@ -201,7 +269,7 @@ export default function Certifications() {
                                 </div>
                             </div>
                             {/* Footer */}
-                            <div className="flex items-center justify-between border-t border-line px-6 py-3 text-xs text-muted">
+                            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-6 py-3 text-xs text-muted">
                                 <span>{selectedCert.instructor}</span>
                                 <a
                                     href={selectedCert.image}

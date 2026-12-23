@@ -23,8 +23,8 @@ const stack = [
 ];
 
 const stats = [
-    { value: "10+", label: "Microservices built" },
-    { value: "05", label: "Verified certifications" },
+    { value: "10+", label: "Banking service modules" },
+    { value: "05", label: "Completed certifications" },
     { value: "07", label: "Technical articles" },
     { value: "’27", label: "B.Tech CSE, graduating" },
 ];
@@ -90,12 +90,12 @@ function PortraitCard() {
                         style={{ left: glareX }}
                         className="pointer-events-none absolute -top-1/2 h-[200%] w-1/3 -translate-x-1/2 rotate-12 bg-white/[0.07] blur-2xl"
                     />
-                    <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-white/80">
+                    <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-white/90">
                         <span>Fig. 01 — The author</span>
                         <span>2026</span>
                     </div>
                 </div>
-                <div className="flex items-center justify-between px-2 pb-1 pt-3 font-mono text-[10.5px] text-muted">
+                <div className="flex items-center justify-between px-2 pb-1 pt-3 font-mono text-xs text-muted">
                     <span className="flex items-center gap-2">
                         <span className="relative flex h-1.5 w-1.5">
                             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/70" />
@@ -112,7 +112,7 @@ function PortraitCard() {
                 initial={{ scale: 0, rotate: -40 }}
                 animate={{ scale: 1, rotate: 0 }}
                 transition={{ duration: 1, delay: 1.1, ease: EASE }}
-                className="absolute -bottom-8 -left-8 grid h-[118px] w-[118px] place-items-center rounded-full bg-accent text-[#1a0f05] shadow-[0_20px_40px_-12px_rgba(242,134,46,0.45)] sm:-left-12"
+                className="absolute -top-9 -left-4 grid h-[108px] w-[108px] place-items-center rounded-full bg-accent text-[#1a0f05] shadow-[0_20px_40px_-12px_rgba(242,134,46,0.45)] sm:-top-10 sm:-left-10 sm:h-[118px] sm:w-[118px]"
             >
                 <svg viewBox="0 0 120 120" className="absolute inset-0 h-full w-full animate-spin-slow" aria-hidden="true">
                     <defs>
@@ -134,14 +134,14 @@ export default function Hero() {
     const time = useISTClock();
 
     return (
-        <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden px-4 pb-10 pt-32 md:px-6 md:pt-36">
+        <section className="relative flex flex-col justify-end overflow-hidden px-4 pb-6 pt-24 md:px-6 md:pt-28">
             <div className="mx-auto w-full max-w-6xl">
                 {/* Meta row */}
                 <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ duration: 1, delay: 0.2 }}
-                    className="mb-10 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-subtle md:mb-14"
+                    className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4 font-mono text-xs uppercase tracking-[0.16em] text-muted md:mb-10"
                 >
                     <span>
                         <span className="text-accent">package</span> com.ramjeeprasad;
@@ -152,7 +152,7 @@ export default function Hero() {
                     </span>
                 </motion.div>
 
-                <div className="grid items-end gap-14 lg:grid-cols-12 lg:gap-10">
+                <div className="grid items-end gap-12 lg:grid-cols-12 lg:gap-8">
                     {/* Copy */}
                     <div className="lg:col-span-8">
                         <h1 className="font-serif text-[3.1rem] leading-[0.98] tracking-[-0.02em] text-foreground sm:text-7xl lg:text-[5.4rem] xl:text-[6rem]">
@@ -234,18 +234,18 @@ export default function Hero() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ duration: 1, delay: 1.1 }}
-                    className="mt-20 grid grid-cols-2 border-t border-line md:grid-cols-4"
+                    className="mt-12 grid grid-cols-2 border-t border-line md:mt-14 md:grid-cols-4"
                 >
                     {stats.map((s, i) => (
                         <div
                             key={s.label}
-                            className={`py-6 pr-4 ${i % 2 === 1 ? "pl-4 md:pl-6" : ""} ${i > 1 ? "border-t border-line md:border-t-0" : ""} ${
+                            className={`py-5 pr-4 ${i % 2 === 1 ? "pl-4 md:pl-6" : ""} ${i > 1 ? "border-t border-line md:border-t-0" : ""} ${
                                 i > 0 ? "md:border-l md:border-line md:pl-6" : ""
                             }`}
                         >
                             <dt className="sr-only">{s.label}</dt>
                             <dd className="font-serif text-4xl text-foreground md:text-5xl">{s.value}</dd>
-                            <dd className="mt-1 font-mono text-[11px] uppercase tracking-[0.16em] text-subtle">{s.label}</dd>
+                            <dd className="mt-1 font-mono text-xs uppercase tracking-[0.14em] text-muted">{s.label}</dd>
                         </div>
                     ))}
                 </motion.dl>
